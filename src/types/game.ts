@@ -1,0 +1,88 @@
+export type IslandId = 'quran-hadits' | 'akidah-akhlak' | 'fiqih' | 'ski';
+
+export interface BriefingCard {
+  id: string;
+  title: string;
+  summary: string;
+  arabicExample?: string;
+  latinExample?: string;
+  keyTip: string;
+  energyGain: number;
+}
+
+export interface Question {
+  id: string;
+  prompt: string;
+  arabicText?: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+  topicTag: string;
+}
+
+export interface MonsterProfile {
+  name: string;
+  title: string;
+  maxHp: number;
+  accentColor: string;
+}
+
+export interface Level {
+  id: string;
+  islandId: IslandId;
+  order: number;
+  title: string;
+  subtitle: string;
+  isPlayable: boolean;
+  rewardCoins: number;
+  monster: MonsterProfile;
+  briefingCards: BriefingCard[];
+  questions: Question[];
+}
+
+export interface Island {
+  id: IslandId;
+  name: string;
+  shortName: string;
+  description: string;
+  landmark: string;
+  themeColor: string;
+  surfaceTint: string;
+  levels: Level[];
+}
+
+export interface ShopItem {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  bonusLabel: string;
+  shieldBonus: number;
+  hullColor: string;
+  wingColor: string;
+}
+
+export interface PlayerProgress {
+  coins: number;
+  starsByLevel: Record<string, number>;
+  unlockedLevelIds: string[];
+  purchasedItems: string[];
+  equippedPlaneId: string;
+  soundEnabled: boolean;
+}
+
+export type ActiveView =
+  | { screen: 'map' }
+  | { screen: 'briefing'; levelId: string }
+  | { screen: 'battle'; levelId: string }
+  | { screen: 'shop' };
+
+export interface BattleSummary {
+  levelId: string;
+  victory: boolean;
+  starsEarned: number;
+  coinsEarned: number;
+  correctCount: number;
+  wrongCount: number;
+  remainingShield: number;
+}
