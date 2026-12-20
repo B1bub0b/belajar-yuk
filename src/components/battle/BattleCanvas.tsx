@@ -19,6 +19,7 @@ interface BattleCanvasProps {
   shield: number;
   slowMoRemaining: number;
   slowMoDuration: number;
+  isCriticalHit?: boolean;
   onProjectileLaunched: () => void;
 }
 
@@ -46,6 +47,7 @@ export function BattleCanvas({
   shield,
   slowMoRemaining,
   slowMoDuration,
+  isCriticalHit = false,
   onProjectileLaunched,
 }: BattleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -53,12 +55,14 @@ export function BattleCanvas({
   const slowMoRemainingRef = useRef(slowMoRemaining);
   const monsterHpRef = useRef(monsterHp);
   const shieldRef = useRef(shield);
+  const isCriticalHitRef = useRef(isCriticalHit);
   const launchCallbackRef = useRef(onProjectileLaunched);
 
   phaseRef.current = phase;
   slowMoRemainingRef.current = slowMoRemaining;
   monsterHpRef.current = monsterHp;
   shieldRef.current = shield;
+  isCriticalHitRef.current = isCriticalHit;
   launchCallbackRef.current = onProjectileLaunched;
 
   useEffect(() => {
@@ -238,7 +242,12 @@ export function BattleCanvas({
       if (currentPhase !== lastPhase) {
         if (currentPhase === 'counter_laser') {
           laserProgress = 0;
-          spawnBurst(515, 122, '#10B981');
+          if (isCriticalHitRef.current) {
+            spawnBurst(515, 122, '#F59E0B');
+            spawnBurst(515, 122, '#FDE68A');
+          } else {
+            spawnBurst(515, 122, '#10B981');
+          }
         } else if (currentPhase === 'shield_hit') {
           hitShake = 0.55;
           spawnBurst(125, 122, '#DC2626');
@@ -343,20 +352,43 @@ export function BattleCanvas({
       if (currentPhase === 'counter_laser') {
         const beamEnd = 156 + (490 - 156) * laserProgress;
         ctx.save();
-        ctx.strokeStyle = '#0F766E';
-        ctx.lineWidth = 14;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(154, planeY);
-        ctx.lineTo(beamEnd, monsterY);
-        ctx.stroke();
+        if (isCriticalHitRef.current) {
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 20;
+          ctx.beginPath();
+          ctx.moveTo(154, planeY);
+          ctx.lineTo(beamEnd, monsterY);
+          ctx.stroke();
 
-        ctx.strokeStyle = '#FDE68A';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(154, planeY);
-        ctx.lineTo(beamEnd, monsterY);
-        ctx.stroke();
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.moveTo(154, planeY);
+          ctx.lineTo(beamEnd, monsterY);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#FFFDF7';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(154, planeY);
+          ctx.lineTo(beamEnd, monsterY);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#0F766E';
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.moveTo(154, planeY);
+          ctx.lineTo(beamEnd, monsterY);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#FDE68A';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(154, planeY);
+          ctx.lineTo(beamEnd, monsterY);
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
@@ -396,6 +428,15 @@ export function BattleCanvas({
       {phase === 'slowmo' && (
         <div className="absolute top-2 left-2.5 px-2.5 py-1 rounded-lg bg-[#0B3954] text-[#FFFDF7] text-[11px] sm:text-xs font-extrabold tracking-wide">
           GERAK LAMBAT: {slowMoRemaining.toFixed(1)} dtk
+        </div>
+      )}
+
+      {phase === 'counter_laser' && isCriticalHit && (
+        <div
+          role="status"
+          className="absolute top-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-xl bg-[#FEF3C7] border-2 border-[#0B3954] text-[#92400E] font-display font-extrabold text-xs sm:text-sm tracking-wide shadow-[2px_2px_0_#0B3954] whitespace-nowrap"
+        >
+          CRITICAL HIT! +10 KOIN
         </div>
       )}
 

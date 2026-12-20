@@ -82,6 +82,8 @@ export interface BattleSummary {
   victory: boolean;
   starsEarned: number;
   coinsEarned: number;
+  criticalCount: number;
+  criticalBonusCoins: number;
   correctCount: number;
   wrongCount: number;
   remainingShield: number;

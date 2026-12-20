@@ -60,6 +60,13 @@ export function playCorrectSound(enabled: boolean): void {
   setTimeout(() => playTone(880, 150, 'triangle', 0.08), 80);
 }
 
+export function playCriticalSound(enabled: boolean): void {
+  if (!enabled) return;
+  playTone(659.25, 85, 'triangle', 0.09);
+  setTimeout(() => playTone(880, 100, 'triangle', 0.09), 65);
+  setTimeout(() => playTone(1174.66, 170, 'triangle', 0.095), 135);
+}
+
 export function playLaserSound(enabled: boolean): void {
   if (!enabled) return;
   playTone(960, 190, 'sawtooth', 0.06, 260);

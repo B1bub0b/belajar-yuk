@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -15,9 +15,10 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { getEquippedPlane } from '../../services/gameContentService';
+import { getEquippedPlane, getNextLevelId } from '../../services/gameContentService';
 import {
   playCorrectSound,
+  playCriticalSound,
   playLaserSound,
   playVictorySound,
   playWrongSound,
@@ -26,10 +27,51 @@ import { useGameStore } from '../../store/useGameStore';
 import type { BattleSummary, Level, Question } from '../../types/game';
 import { BattleCanvas, type ArenaPhase } from './BattleCanvas';
 
-const SLOW_MOTION_SECONDS = 12;
-const BASE_SHIELD = 3;
+const SLOW_MOTION_SECONDS = 30;
+const CRITICAL_HIT_REMAINING_THRESHOLD = 18;
+const CRITICAL_HIT_BONUS_COINS = 10;
+const MAX_BATTLE_QUESTIONS = 8;
+const BASE_SHIELD = 5;
 const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 const ARABIC_REGEX = /[\u0600-\u06FF]/;
+const LATIN_REGEX = /[A-Za-z]/;
+
+function isPureArabicText(text: string): boolean {
+  return ARABIC_REGEX.test(text) && !LATIN_REGEX.test(text);
+}
+
+function shuffleQuestionOptions(question: Question): Question {
+  const indexed = question.options.map((text, idx) => ({
+    text,
+    isCorrect: idx === question.correctIndex,
+  }));
+  for (let i = indexed.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  const newCorrectIndex = indexed.findIndex((item) => item.isCorrect) as 0 | 1 | 2 | 3;
+  return {
+    ...question,
+    options: [
+      indexed[0].text,
+      indexed[1].text,
+      indexed[2].text,
+      indexed[3].text,
+    ],
+    correctIndex: newCorrectIndex,
+  };
+}
+
+function pickBattleQuestions(questions: Question[]): Question[] {
+  const shuffled = [...questions];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled
+    .slice(0, Math.min(MAX_BATTLE_QUESTIONS, shuffled.length))
+    .map(shuffleQuestionOptions);
+}
 
 interface BattleArenaProps {
   level: Level;
@@ -45,7 +87,11 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
 
   const plane = getEquippedPlane(equippedPlaneId);
   const maxShield = BASE_SHIELD + plane.shieldBonus;
-  const maxMonsterHp = level.monster.maxHp;
+
+  const [battleQuestions, setBattleQuestions] = useState<Question[]>(() =>
+    pickBattleQuestions(level.questions)
+  );
+  const maxMonsterHp = battleQuestions.length;
 
   const [phase, setPhase] = useState<ArenaPhase>('flying');
   const [phaseBeforePause, setPhaseBeforePause] = useState<ArenaPhase>('flying');
@@ -55,21 +101,51 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
   const [slowMoRemaining, setSlowMoRemaining] = useState(SLOW_MOTION_SECONDS);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
+  const [criticalCount, setCriticalCount] = useState(0);
+  const [lastHitCritical, setLastHitCritical] = useState(false);
   const [lastMistake, setLastMistake] = useState<{
     question: Question;
     reason: 'wrong' | 'timeout';
   } | null>(null);
   const [summary, setSummary] = useState<BattleSummary | null>(null);
+  const prevLevelIdRef = useRef(level.id);
+
+  useEffect(() => {
+    if (prevLevelIdRef.current === level.id) return;
+    prevLevelIdRef.current = level.id;
+    const nextQuestions = pickBattleQuestions(level.questions);
+    setBattleQuestions(nextQuestions);
+    setMonsterHp(nextQuestions.length);
+    setShield(maxShield);
+    setQuestionIndex(0);
+    setSlowMoRemaining(SLOW_MOTION_SECONDS);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setCriticalCount(0);
+    setLastHitCritical(false);
+    setLastMistake(null);
+    setSummary(null);
+    setPhase('flying');
+  }, [level.id, level.questions, maxShield]);
 
   const currentQuestion: Question | undefined =
-    level.questions.length > 0 ? level.questions[questionIndex % level.questions.length] : undefined;
+    battleQuestions.length > 0 ? battleQuestions[questionIndex % battleQuestions.length] : undefined;
 
   const finishBattle = useCallback(
-    (victory: boolean, nextCorrect: number, nextWrong: number, nextShield: number) => {
+    (
+      victory: boolean,
+      nextCorrect: number,
+      nextWrong: number,
+      nextShield: number,
+      nextCriticalCount: number
+    ) => {
       const starsEarned = !victory ? 0 : nextWrong === 0 ? 3 : nextWrong === 1 ? 2 : 1;
-      const coinsEarned = victory ? level.rewardCoins : Math.max(15, nextCorrect * 15);
+      const baseCoins = victory ? level.rewardCoins : Math.max(15, nextCorrect * 15);
+      const criticalBonusCoins = nextCriticalCount * CRITICAL_HIT_BONUS_COINS;
+      const coinsEarned = baseCoins + criticalBonusCoins;
       if (victory) {
-        completeLevel(level.id, starsEarned, coinsEarned);
+        const nextLevelId = getNextLevelId(level.id);
+        completeLevel(level.id, starsEarned, coinsEarned, nextLevelId);
         playVictorySound(soundEnabled);
       } else {
         completeLevel(level.id, 0, coinsEarned);
@@ -79,6 +155,8 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
         victory,
         starsEarned,
         coinsEarned,
+        criticalCount: nextCriticalCount,
+        criticalBonusCoins,
         correctCount: nextCorrect,
         wrongCount: nextWrong,
         remainingShield: nextShield,
@@ -116,33 +194,55 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
       if (phase !== 'slowmo' || !currentQuestion) return;
 
       if (selectedIndex === currentQuestion.correctIndex) {
-        playCorrectSound(soundEnabled);
+        const isCritical = slowMoRemaining >= CRITICAL_HIT_REMAINING_THRESHOLD;
+        if (isCritical) {
+          playCriticalSound(soundEnabled);
+        } else {
+          playCorrectSound(soundEnabled);
+        }
         window.setTimeout(() => playLaserSound(soundEnabled), 95);
         const nextMonsterHp = Math.max(0, monsterHp - 1);
         const nextCorrect = correctCount + 1;
+        const nextCriticalCount = isCritical ? criticalCount + 1 : criticalCount;
         setCorrectCount(nextCorrect);
+        setCriticalCount(nextCriticalCount);
+        setLastHitCritical(isCritical);
         setMonsterHp(nextMonsterHp);
         setPhase('counter_laser');
 
         window.setTimeout(() => {
+          setLastHitCritical(false);
           if (nextMonsterHp <= 0) {
-            finishBattle(true, nextCorrect, wrongCount, shield);
+            finishBattle(true, nextCorrect, wrongCount, shield, nextCriticalCount);
           } else {
             setQuestionIndex((prev) => prev + 1);
             setPhase('flying');
           }
-        }, 700);
+        }, isCritical ? 900 : 700);
       } else {
+        setLastHitCritical(false);
         triggerMistake('wrong');
       }
     },
-    [correctCount, currentQuestion, finishBattle, monsterHp, phase, shield, soundEnabled, triggerMistake, wrongCount]
+    [
+      correctCount,
+      criticalCount,
+      currentQuestion,
+      finishBattle,
+      monsterHp,
+      phase,
+      shield,
+      slowMoRemaining,
+      soundEnabled,
+      triggerMistake,
+      wrongCount,
+    ]
   );
 
   const handleResumeAfterExplanation = () => {
     setLastMistake(null);
     if (shield <= 0) {
-      finishBattle(false, correctCount, wrongCount, 0);
+      finishBattle(false, correctCount, wrongCount, 0, criticalCount);
       return;
     }
     setQuestionIndex((prev) => prev + 1);
@@ -159,12 +259,16 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
   };
 
   const handleRestartBattle = () => {
-    setMonsterHp(maxMonsterHp);
+    const nextQuestions = pickBattleQuestions(level.questions);
+    setBattleQuestions(nextQuestions);
+    setMonsterHp(nextQuestions.length);
     setShield(maxShield);
     setQuestionIndex(0);
     setSlowMoRemaining(SLOW_MOTION_SECONDS);
     setCorrectCount(0);
     setWrongCount(0);
+    setCriticalCount(0);
+    setLastHitCritical(false);
     setLastMistake(null);
     setSummary(null);
     setPhase('flying');
@@ -335,6 +439,7 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
           shield={shield}
           slowMoRemaining={slowMoRemaining}
           slowMoDuration={SLOW_MOTION_SECONDS}
+          isCriticalHit={lastHitCritical}
           onProjectileLaunched={handleProjectileLaunched}
         />
 
@@ -344,19 +449,35 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
               Siaga! {level.monster.name} sedang membidik proyektil...
             </p>
             <p className="text-xs font-semibold text-[#294E66] mt-1">
-              Saat proyektil meluncur, waktu melambat 12 detik agar kamu bisa menembak balik dengan menjawab soal.
+              Saat proyektil meluncur, waktu melambat 30 detik. Jawab benar dalam 12 detik untuk Critical Hit (+10 koin)!
             </p>
           </div>
         )}
 
-        {phase === 'counter_laser' && (
-          <div className="tactile-card rounded-2xl p-3.5 sm:p-4 bg-[#E6F7F5] border-[#0F766E] text-center">
-            <p className="font-display font-bold text-base sm:text-lg text-[#0F766E] flex items-center justify-center gap-2">
-              <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span>Jawaban Benar! Laser balasan mengenai {level.monster.name}!</span>
-            </p>
-          </div>
-        )}
+        {phase === 'counter_laser' &&
+          (lastHitCritical ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.16 }}
+              className="tactile-card rounded-2xl p-3.5 sm:p-4 bg-[#FEF3C7] border-[#B45309] text-center space-y-1"
+            >
+              <p className="font-display font-bold text-base sm:text-lg text-[#92400E] flex items-center justify-center gap-2">
+                <Coins className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Critical Hit! Bonus +10 Koin Ekstra!</span>
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-[#0B3954]">
+                Jawaban cepat! Laser super mengenai {level.monster.name}!
+              </p>
+            </motion.div>
+          ) : (
+            <div className="tactile-card rounded-2xl p-3.5 sm:p-4 bg-[#E6F7F5] border-[#0F766E] text-center">
+              <p className="font-display font-bold text-base sm:text-lg text-[#0F766E] flex items-center justify-center gap-2">
+                <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Jawaban Benar! Laser balasan mengenai {level.monster.name}!</span>
+              </p>
+            </div>
+          ))}
 
         {phase === 'slowmo' && (
           <motion.section
@@ -371,10 +492,17 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
               <span className="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg bg-[#E6F7F5] border border-[#0B3954] text-[#0B3954]">
                 {currentQuestion.topicTag}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-[#B45309]">
-                <Timer className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-                <span>{slowMoRemaining.toFixed(1)} detik</span>
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                {slowMoRemaining >= CRITICAL_HIT_REMAINING_THRESHOLD && (
+                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#FEF3C7] border border-[#0B3954] text-[#92400E]">
+                    Critical +10
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-[#B45309]">
+                  <Timer className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                  <span>{slowMoRemaining.toFixed(1)} detik</span>
+                </span>
+              </div>
             </div>
 
             <div className="w-full h-2 rounded-full bg-[#DCEEFB] border border-[#0B3954] overflow-hidden">
@@ -401,7 +529,7 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
               {currentQuestion.options.map((option, idx) => {
-                const isArabicOption = ARABIC_REGEX.test(option);
+                const isArabicOption = isPureArabicText(option);
                 return (
                   <button
                     key={idx}
@@ -452,7 +580,7 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
                   Jawaban benar:{' '}
                   <span
                     className={
-                      ARABIC_REGEX.test(lastMistake.question.options[lastMistake.question.correctIndex])
+                      isPureArabicText(lastMistake.question.options[lastMistake.question.correctIndex])
                         ? 'font-arabic text-xl text-[#0F766E]'
                         : 'text-[#0F766E]'
                     }
@@ -526,6 +654,11 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
                   <Coins className="w-4 h-4" aria-hidden="true" />
                   <span>+{summary.coinsEarned}</span>
                 </p>
+                {summary.criticalBonusCoins > 0 && (
+                  <p className="text-[11px] font-bold text-[#92400E] mt-0.5">
+                    +{summary.criticalBonusCoins} Critical ({summary.criticalCount}x)
+                  </p>
+                )}
               </div>
             </div>
 

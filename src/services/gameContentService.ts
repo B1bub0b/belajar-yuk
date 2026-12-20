@@ -20,6 +20,17 @@ export function getLevelById(levelId: string): Level | undefined {
   return undefined;
 }
 
+export function getNextLevelId(levelId: string): string | undefined {
+  for (const island of ISLANDS) {
+    const index = island.levels.findIndex((level) => level.id === levelId);
+    if (index !== -1) {
+      const nextLevel = island.levels[index + 1];
+      return nextLevel?.isPlayable ? nextLevel.id : undefined;
+    }
+  }
+  return undefined;
+}
+
 export function getShopItems(): ShopItem[] {
   return SHOP_ITEMS;
 }

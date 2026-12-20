@@ -63,8 +63,11 @@ export function IslandExploreView({
     return `${acc} C ${prev.xPercent} ${midY}, ${node.xPercent} ${midY}, ${node.xPercent} ${node.y}`;
   }, '');
 
+  const unlockedPlayableLevels = island.levels.filter(
+    (lvl) => unlockedLevelIds.includes(lvl.id) && lvl.isPlayable
+  );
   const activeLevelId =
-    island.levels.find((lvl) => unlockedLevelIds.includes(lvl.id) && lvl.isPlayable)?.id ?? null;
+    unlockedPlayableLevels[unlockedPlayableLevels.length - 1]?.id ?? null;
 
   return (
     <motion.div
@@ -199,7 +202,13 @@ export function IslandExploreView({
                       ? { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }
                       : undefined
                   }
-                  aria-label={`${level.title}, ${isUnlocked ? `penjaga ${level.monster.name}, ${stars} dari 3 bintang` : 'terkunci, segera hadir'}`}
+                  aria-label={`${level.title}, ${
+                    isUnlocked
+                      ? `penjaga ${level.monster.name}, ${stars} dari 3 bintang`
+                      : level.isPlayable
+                        ? 'terkunci, selesaikan level sebelumnya'
+                        : 'terkunci, segera hadir'
+                  }`}
                   className={`tactile-btn w-20 h-20 sm:w-22 sm:h-22 rounded-full flex items-center justify-center ${
                     isUnlocked
                       ? 'bg-[#FEF3C7] hover:bg-[#FDE68A]'
@@ -234,7 +243,9 @@ export function IslandExploreView({
                       ))}
                     </div>
                   ) : (
-                    <span className="text-[11px] font-bold text-[#475569]">Segera hadir</span>
+                    <span className="text-[11px] font-bold text-[#475569]">
+                      {level.isPlayable ? 'Terkunci' : 'Segera hadir'}
+                    </span>
                   )}
                 </div>
               </div>
@@ -358,7 +369,9 @@ export function IslandExploreView({
                       </div>
                     ) : (
                       <div className="p-3 rounded-xl bg-[#E2E8F0] border-2 border-[#64748B] text-center text-xs sm:text-sm font-bold text-[#334155]">
-                        Level ini sedang disiapkan untuk iterasi berikutnya.
+                        {selectedLevel.isPlayable
+                          ? 'Selesaikan level sebelumnya untuk membuka misi ini.'
+                          : 'Level ini sedang disiapkan untuk iterasi berikutnya.'}
                       </div>
                     )}
                   </>

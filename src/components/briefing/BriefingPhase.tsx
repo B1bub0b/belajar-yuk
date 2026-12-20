@@ -162,7 +162,7 @@ export function BriefingPhase({ level, onBackToMap, onStartBattle }: BriefingPha
                 {currentCard.title}
               </h2>
 
-              <p className="text-sm sm:text-base text-[#1E3A52] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#1E3A52] leading-relaxed whitespace-pre-line">
                 {currentCard.summary}
               </p>
 
