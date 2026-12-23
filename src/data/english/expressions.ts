@@ -10,7 +10,7 @@ export const ENGLISH_EXPRESSIONS_ISLAND: Island = {
   surfaceTint: '#FFEDD5',
   unlockRequirement: {
     requiredIslandId: 'eng-vocabulary',
-    minCompletedLevels: 1,
+    minCompletedLevels: 2,
   },
   levels: [
     {
@@ -407,15 +407,15 @@ export const ENGLISH_EXPRESSIONS_ISLAND: Island = {
       id: 'eng-expr-3',
       islandId: 'eng-expressions',
       order: 3,
-      title: 'Level 3: Offering Help and Asking for Help (Final Boss)',
-      subtitle: 'Final Boss Dialog Harbor • Menawarkan & Meminta Bantuan',
+      title: 'Level 3: Offering Help and Asking for Help',
+      subtitle: 'Menawarkan & Meminta Bantuan dengan Sopan',
       isPlayable: true,
-      rewardCoins: 250,
+      rewardCoins: 160,
       monster: {
         name: 'Grand Dialog Kraken',
-        title: 'Final Boss Dialog Harbor',
+        title: 'Guardian of Polite Help',
         maxHp: 8,
-        accentColor: '#991B1B',
+        accentColor: '#EA580C',
       },
       briefingCards: [
         {
@@ -614,6 +614,269 @@ export const ENGLISH_EXPRESSIONS_ISLAND: Island = {
           explanation:
             'Saat tidak bisa langsung membantu, etika terbaik adalah meminta maaf, menjelaskan kesibukan, dan menawarkan solusi waktu ("I\'m really sorry... Can I help you in five minutes?").',
           topicTag: 'Offering & Asking Help',
+        },
+      ],
+    },
+    {
+      id: 'eng-expr-4',
+      islandId: 'eng-expressions',
+      order: 4,
+      title: 'Level 4: Olympiad Expressions Challenge (Final Boss)',
+      subtitle: 'Final Boss English Olympiad • Indirect Questions & Dialog HOTS',
+      isPlayable: true,
+      rewardCoins: 260,
+      monster: {
+        name: 'Sovereign of Dialogs',
+        title: 'Final Boss English Olympiad',
+        maxHp: 8,
+        accentColor: '#991B1B',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-expr4-1',
+          title: 'Bedakan 4 Fungsi Ungkapan dengan Cepat',
+          summary: [
+            '• Asking for Information: menanyakan info (Could you tell me where...?, Do you know what time...?).',
+            '• Asking for Permission: meminta izin (May I...?, Do you mind if I...?, Is it okay if I...?).',
+            '• Offering Help: menawarkan bantuan KITA ke orang lain (Can I help you...?, Shall I...?, Let me...).',
+            '• Asking for Help: meminta bantuan ORANG LAIN untuk kita (Can you help me...?, Could you give me a hand?, Could you do me a favor?).',
+          ].join('\n'),
+          keyTip: 'Bedakan "Can I help you?" (menawarkan bantuan) dengan "Can you help me?" (meminta bantuan).',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-expr4-2',
+          title: 'Jebakan Indirect Questions & Pola "Mind"',
+          summary: [
+            '• INDIRECT QUESTIONS (langganan Olimpiade!): Setelah "Could you tell me..." atau "Do you know...", susunan kalimat balik menjadi S + V (JANGAN pakai do/does atau membalik to be!):',
+            '  - BENAR: "Could you tell me where the hospital IS?" (SALAH: where IS the hospital?)',
+            '  - BENAR: "Do you know what time the train LEAVES?"',
+            '• POLA "MIND" ("Do you mind...?" / "Would you mind...?"): Artinya "Apakah kamu KEBERATAN?". Jadi jika SETUJU/BOLEH, jawab: "No, not at all!" / "Of course not!".',
+          ].join('\n'),
+          keyTip: 'Indirect Question selalu memakai urutan S + V ("where the hospital is", "what time the train leaves").',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-expr4-3',
+          title: 'Cek Kesopanan & Logika Dialog Panjang',
+          summary: [
+            '• Saat membaca dialog panjang, perhatikan siapa yang butuh bantuan dan siapa yang menawarkan bantuan.',
+            '• Penolakan izin/bantuan yang baik selalu sopan ("I\'m sorry...", "I\'m afraid not...", "No, thank you...") dan sering disertai alasan atau solusi.',
+          ].join('\n'),
+          keyTip: 'Perhatikan konteks dialog secara utuh agar respon nyambung dan sopan.',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-expr4-1',
+          prompt: 'Tourist: "Excuse me, could you tell me ___?"\nBudi: "Sure! It is right across from the city park."',
+          options: [
+            'where is the nearest hospital',
+            'where the nearest hospital is',
+            'is where the nearest hospital',
+            'where does the nearest hospital',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Dalam Indirect Question setelah "Could you tell me...", urutan kalimat kembali normal (Subject + Verb), yaitu "where the nearest hospital is".',
+          topicTag: 'Indirect Questions',
+        },
+        {
+          id: 'q-eng-expr4-2',
+          prompt: 'Passenger: "Excuse me, do you know ___?"\nOfficer: "Yes, it leaves at half past nine."',
+          options: [
+            'what time does the train leave',
+            'what time the train leaves',
+            'what time is the train leave',
+            'when leaves the train',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Setelah frasa pembuka "Do you know...", tidak memakai "does" lagi melainkan langsung pola pernyataan Subject + Verb ("what time the train leaves").',
+          topicTag: 'Indirect Questions',
+        },
+        {
+          id: 'q-eng-expr4-3',
+          prompt:
+            'Read these two sentences carefully:\n(1) "Can I help you carry those grocery bags?"\n(2) "Can you help me carry these grocery bags?"\nWhat is the difference between sentence (1) and sentence (2)?',
+          options: [
+            'Sentence (1) asks for help, while sentence (2) offers help.',
+            'Sentence (1) offers help, while sentence (2) asks for help.',
+            'Both sentences are asking for permission.',
+            'Both sentences are asking for information.',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Kalimat (1) memakai "Can I help you...?" yang berarti menawarkan bantuan (offering help), sedangkan kalimat (2) memakai "Can you help me...?" yang berarti meminta bantuan (asking for help).',
+          topicTag: 'Expression Function',
+        },
+        {
+          id: 'q-eng-expr4-4',
+          prompt:
+            'Riko: "Do you mind if I turn off the air conditioner? I\'m freezing."\nDina: "Actually, I\'m feeling very hot right now. Could we just raise the temperature a little instead?"\nWhat is Dina doing in the dialogue?',
+          options: [
+            'Giving full permission to turn off the air conditioner',
+            'Politely refusing the request and suggesting a fair compromise',
+            'Offering to buy Riko a thick winter jacket',
+            'Asking Riko for information about the weather',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Dina menolak permintaan mematikan AC dengan halus karena ia kepanasan, lalu menawarkan jalan tengah menaikkan suhunya sedikit.',
+          topicTag: 'Dialog Comprehension',
+        },
+        {
+          id: 'q-eng-expr4-5',
+          prompt:
+            'Teacher: "Would you mind handing out these worksheets to your classmates, Sinta?"\nSinta wants to AGREE happily. Which response is the BEST?',
+          options: [
+            'Yes, I would mind.',
+            "Not at all, Ma'am! I'd be happy to.",
+            'No, thank you. I can manage myself.',
+            "I'm afraid you can't.",
+          ],
+          correctIndex: 1,
+          explanation:
+            'Karena "Would you mind...?" artinya "Apakah kamu keberatan...?", jawaban bersedia membantu adalah "Not at all!" (Tidak keberatan sama sekali!).',
+          topicTag: 'Polite Responses',
+        },
+        {
+          id: 'q-eng-expr4-6',
+          prompt:
+            'Shop Assistant: "Good afternoon! May I help you find something?"\nCustomer: "No, thank you. I\'m just looking around for now. Oh, actually, could you tell me where the children\'s books are?"\nShop Assistant: "___"',
+          options: [
+            "You're welcome! Have a nice day.",
+            'Certainly! They are on the second floor, right next to the stationery section.',
+            "I'm sorry, you may not look around here.",
+            'Sure, I can help you read them right now.',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Di akhir kalimatnya, pembeli meminta informasi lokasi buku anak-anak, sehingga respon terbaik pegawai toko adalah memberi informasi lokasi dengan sopan.',
+          topicTag: 'Dialog Comprehension',
+        },
+        {
+          id: 'q-eng-expr4-7',
+          prompt:
+            'Grandma: "Oh dear, I can\'t read these tiny letters on the medicine bottle."\nAlya: "Let me read them out loud for you, Grandma!"\nWhat expression does Alya use?',
+          options: ['Asking for permission', 'Asking for information', 'Offering help', 'Asking for help'],
+          correctIndex: 2,
+          explanation:
+            'Ungkapan "Let me ... for you" (Biar aku bacakan untukmu) adalah bentuk menawarkan bantuan (offering help) secara hangat.',
+          topicTag: 'Expression Function',
+        },
+        {
+          id: 'q-eng-expr4-8',
+          prompt:
+            'You arrived five minutes late to the library because your teacher asked you to carry some books. What is the MOST POLITE way to ask the librarian for permission to enter?',
+          options: [
+            'Open the door, I need to come in now!',
+            "Excuse me, Ma'am. May I come in? I'm sorry I'm a little late.",
+            'Can you tell me why the library is full today?',
+            'Shall I enter the library right now?',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Meminta izin masuk kepada orang yang lebih tua/petugas paling tepat diawali "Excuse me, Ma\'am. May I come in?" diikuti permintaan maaf.',
+          topicTag: 'Polite Etiquette',
+        },
+        {
+          id: 'q-eng-expr4-9',
+          prompt:
+            'Kevin: "Could you give me a hand with this heavy science poster? I need to hang it high on the wall."\nLina has a hurt arm and cannot lift anything heavy. What is the BEST response?',
+          options: [
+            'Sure, hand it over right now!',
+            "I'm really sorry, Kevin. My arm is hurt today, so I can't lift heavy things. Let's ask Raka to help us!",
+            'No, thank you. I can manage it myself.',
+            'Yes, please do. Go ahead!',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Opsi B menolak permintaan bantuan dengan sopan, menjelaskan alasannya (tangan sedang sakit), dan tetap memberi solusi mengajak Raka membantu.',
+          topicTag: 'Polite Responses',
+        },
+        {
+          id: 'q-eng-expr4-10',
+          prompt:
+            'Maya: "Would you like me to hold your umbrella while you tie your shoelaces?"\nNadia: "That\'s very kind of you, Maya, thanks!"\nBased on the dialogue, what will happen right after they speak?',
+          options: [
+            "Nadia will decline Maya's help and hold the umbrella herself.",
+            "Maya will hold Nadia's umbrella while Nadia ties her shoelaces.",
+            "Maya will borrow Nadia's umbrella to walk home.",
+            'Nadia will ask Maya where she bought the umbrella.',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Respon "That\'s very kind of you, thanks!" artinya Nadia menerima tawaran bantuan Maya untuk memegangkan payungnya.',
+          topicTag: 'Dialog Inference',
+        },
+        {
+          id: 'q-eng-expr4-11',
+          prompt: 'Three of the sentences below express OFFERING HELP. Which ONE does NOT?',
+          options: [
+            'Shall I carry that box to your desk?',
+            'Do you need a hand with your suitcase?',
+            'Would you like me to pour you some warm tea?',
+            'Could you do me a favor and close the window?',
+          ],
+          correctIndex: 3,
+          explanation:
+            '"Could you do me a favor...?" (Bisakah kamu menolongku...?) adalah meminta bantuan (asking for help), sedangkan A, B, dan C adalah menawarkan bantuan.',
+          topicTag: 'Expression Function',
+        },
+        {
+          id: 'q-eng-expr4-12',
+          prompt: 'Three of the sentences below express ASKING FOR PERMISSION. Which ONE does NOT?',
+          options: [
+            'May I borrow your ruler for a moment?',
+            'Do you mind if I charge my tablet here?',
+            'Could you tell me how far the train station is?',
+            'Is it okay if I leave my raincoat near the door?',
+          ],
+          correctIndex: 2,
+          explanation:
+            '"Could you tell me how far...?" adalah meminta informasi jarak (asking for information), sedangkan A, B, dan D adalah meminta izin.',
+          topicTag: 'Expression Function',
+        },
+        {
+          id: 'q-eng-expr4-13',
+          prompt:
+            'Fajar: "I forgot my dictionary at home. ___"\nReno: "Of course! You can share mine during English class."\nFajar: "Thank you so much, Reno!"',
+          options: [
+            'Could I share your dictionary today, please?',
+            'May I help you carry your dictionary?',
+            'How much is your dictionary?',
+            'Do you know where my home is?',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Jawaban Reno ("Of course! You can share mine...") adalah pemberian izin yang cocok dengan permintaan izin "Could I share your dictionary today, please?".',
+          topicTag: 'Dialog Completion',
+        },
+        {
+          id: 'q-eng-expr4-14',
+          prompt: 'Which pair of question and response matches CORRECTLY and naturally?',
+          options: [
+            'Q: "May I open the door?" | A: "Yes, it costs ten thousand rupiahs."',
+            'Q: "Can I help you with those bags?" | A: "Yes, please! They are really heavy."',
+            'Q: "Could you tell me what time it is?" | A: "No, not at all. Go ahead!"',
+            'Q: "Could you help me lift this chair?" | A: "No, thank you. I can manage myself."',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Hanya opsi B yang nyambung (menawarkan bantuan -> menerima tawaran). Opsi A (izin dijawab harga), C (tanya jam dijawab izin), dan D (dimintai tolong malah menolak tawaran).',
+          topicTag: 'Dialog Logic',
+        },
+        {
+          id: 'q-eng-expr4-15',
+          prompt:
+            'Dina: "Excuse me, Sir. Do you know if the school bookstore is still open?"\nGuard: "I\'m afraid it closed ten minutes ago, at 2:00 PM. It will open again tomorrow at 7:30 AM."\nDina: "Oh, I see. Thank you for the information, Sir!"\nWhat time did Dina talk to the security guard?',
+          options: ['At 1:50 PM', 'At 2:00 PM', 'At 2:10 PM', 'At 7:30 AM'],
+          correctIndex: 2,
+          explanation:
+            'Penjaga berkata toko tutup 10 menit yang lalu pada pukul 2:00 PM ("closed ten minutes ago, at 2:00 PM"), berarti percakapan itu terjadi pada pukul 2:10 PM.',
+          topicTag: 'Dialog Inference',
         },
       ],
     },

@@ -952,15 +952,15 @@ export const ENGLISH_GRAMMAR_ISLAND: Island = {
       id: 'eng-gram-7',
       islandId: 'eng-grammar',
       order: 7,
-      title: 'Level 7 (Boss): Countable & Uncountable',
-      subtitle: 'Boss Pulau 1: Quantifiers & Partitives',
+      title: 'Level 7: Countable & Uncountable',
+      subtitle: 'Quantifiers & Partitives',
       isPlayable: true,
-      rewardCoins: 220,
+      rewardCoins: 160,
       monster: {
         name: 'Lord of Quantities',
-        title: 'Boss Grammar Citadel',
+        title: 'Guardian of Quantifiers',
         maxHp: 8,
-        accentColor: '#991B1B',
+        accentColor: '#0F766E',
       },
       briefingCards: [
         {
@@ -1112,6 +1112,231 @@ export const ENGLISH_GRAMMAR_ISLAND: Island = {
           correctIndex: 2,
           explanation:
             '"There is a lot of honey..." benar karena "honey" uncountable (pakai "is" dan boleh pakai "a lot of"). Opsi lain salah: "information" dan "advice" uncountable (tidak boleh pakai "an" atau "-s"), dan "milk" harusnya pakai "How much".',
+          topicTag: 'Error Check',
+        },
+      ],
+    },
+    {
+      id: 'eng-gram-8',
+      islandId: 'eng-grammar',
+      order: 8,
+      title: 'Level 8: Grammar Olympiad Challenge (Boss)',
+      subtitle: 'Boss Grammar Citadel • Error Recognition, Jumbled Words & Mixed Tenses',
+      isPlayable: true,
+      rewardCoins: 250,
+      monster: {
+        name: 'Grand Syntax Hydra',
+        title: 'Boss Grammar Citadel',
+        maxHp: 8,
+        accentColor: '#991B1B',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-gram8-1',
+          title: 'Trik Error Recognition (Cari Kesalahan Grammar)',
+          summary: [
+            'Saat diminta mencari bagian kalimat yang SALAH (A/B/C/D), cek 5 hal utama ini secara berurutan:',
+            '1. Subject-Verb Agreement: Subjek tunggal (Everybody, milk, He/She/It) wajib pakai is/has/Verb+s.',
+            '2. Time Signal vs Tense: yesterday -> Past; right now -> Continuous; tomorrow -> Future.',
+            "3. Kata Bantu Penarik Verb 1: Setelah do/does/did/doesn't/didn't/will/going to -> kata kerja WAJIB kembali ke Verb 1 murni!",
+            '4. Pronoun Case: Setelah kata kerja atau preposisi (to, for, with) wajib Object Pronoun (me, him, her, us, them).',
+            '5. Countable vs Uncountable: many/a few (bisa dihitung) vs much/a little (tidak bisa dihitung).',
+          ].join('\n'),
+          keyTip: "Periksa 5 jebakan utama: Agreement, Tense, Verb 1 setelah did/doesn't/will, Object Pronoun, dan Much/Many.",
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-gram8-2',
+          title: 'Trik Jumbled Words (Susun Kata Acak)',
+          summary: [
+            '• Rumus kalimat positif standar: Subject + Verb + Object + Place + Time.',
+            '  - Contoh: "Rina (S) borrowed (V) two books (O) from the library (Place) yesterday (Time)."',
+            '• Rumus kalimat tanya: WH-Word + Auxiliary (do/does/did/am/is/are/will) + Subject + Verb + ...?',
+            '  - Contoh: "What + are + the students + doing + right now?"',
+          ].join('\n'),
+          keyTip: 'Urutan baku kalimat positif: S + V + O + Place + Time. Kalimat tanya: WH + Aux + S + V?',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-gram8-3',
+          title: 'Trik Mixed Tenses (Dua Waktu dalam Satu Kalimat)',
+          summary: [
+            'Perhatikan kata sambung pembanding seperti "but" atau "so":',
+            '• Kebiasaan vs Sekarang: "Dika usually GOES (Simple Present), but right now he IS RIDING (Present Continuous)."',
+            '• Lampau vs Masa Depan: "Last night she STUDIED (Past), so tomorrow she WILL BE ready (Future)."',
+          ].join('\n'),
+          keyTip: 'Cek penanda waktu di masing-masing klausa saat ada kata sambung "but" atau "so".',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-gram8-1',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"Yesterday my father (A) didn\'t (B) went to the office (C) because he (D) was sick."',
+          options: ["didn't", 'went', 'because he', 'was sick'],
+          correctIndex: 1,
+          explanation: 'Setelah kata bantu "didn\'t", kata kerja wajib kembali ke bentuk dasar Verb 1 ("go"), bukan "went".',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-2',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"Everybody in the hall (A) are clapping (B) loudly because (C) the magic show (D) is amazing."',
+          options: ['are clapping', 'loudly because', 'the magic show', 'is amazing'],
+          correctIndex: 0,
+          explanation:
+            'Subjek "Everybody" selalu diperlakukan sebagai tunggal (singular), sehingga to be yang benar adalah "is clapping", bukan "are clapping".',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-3',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"How (A) many (B) sugar do you (C) need for (D) this cake?"',
+          options: ['many', 'sugar do you', 'need for', 'this cake'],
+          correctIndex: 0,
+          explanation:
+            '"Sugar" (gula) adalah uncountable noun (tidak bisa dihitung satuan), sehingga harus menggunakan "How much", bukan "How many".',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-4',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"My little cat (A) usually (B) sleeps on the sofa, but it (C) doesn\'t (D) likes cold milk."',
+          options: ['usually', 'sleeps', "doesn't", 'likes'],
+          correctIndex: 3,
+          explanation:
+            'Karena sudah ada kata bantu "doesn\'t", kata kerjanya harus kembali ke bentuk dasar tanpa -s ("like"), bukan "likes".',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-5',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"Please give (A) this storybook to (B) she because (C) it belongs to (D) her."',
+          options: ['this storybook to', 'she', 'it belongs to', 'her'],
+          correctIndex: 1,
+          explanation:
+            'Setelah preposisi "to", kata ganti wajib memakai Object Pronoun ("her"), bukan Subject Pronoun ("she").',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-6',
+          prompt:
+            'Find the INCORRECT part of this sentence:\n"Tomorrow morning, (A) we (B) will (C) visiting our grandparents (D) in Malang."',
+          options: ['we', 'will', 'visiting', 'in Malang'],
+          correctIndex: 2,
+          explanation:
+            'Setelah kata bantu "will" pada Simple Future Tense, kata kerja wajib berbentuk Verb 1 asli ("visit"), bukan "visiting".',
+          topicTag: 'Error Recognition',
+        },
+        {
+          id: 'q-eng-gram8-7',
+          prompt:
+            'Arrange these jumbled words into a CORRECT sentence:\nlibrary / yesterday / borrowed / Rina / from / two books / the',
+          options: [
+            'Rina borrowed two books from the library yesterday.',
+            'Rina yesterday borrowed from the library two books.',
+            'Yesterday two books borrowed Rina from the library.',
+            'Rina borrowed from the library yesterday two books.',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Urutan baku bahasa Inggris adalah Subject (Rina) + Verb (borrowed) + Object (two books) + Place (from the library) + Time (yesterday).',
+          topicTag: 'Jumbled Words',
+        },
+        {
+          id: 'q-eng-gram8-8',
+          prompt:
+            'Arrange these jumbled words into a CORRECT question:\nright now / are / doing / what / the students / ?',
+          options: [
+            'What the students are doing right now?',
+            'What are doing the students right now?',
+            'What are the students doing right now?',
+            'Are what the students doing right now?',
+          ],
+          correctIndex: 2,
+          explanation:
+            'Rumus kalimat tanya Present Continuous adalah WH-Word (What) + to be (are) + Subject (the students) + Verb-ing (doing) + Time (right now)?.',
+          topicTag: 'Jumbled Words',
+        },
+        {
+          id: 'q-eng-gram8-9',
+          prompt:
+            'Arrange these jumbled words into a CORRECT sentence:\nnext week / going to / a science project / are / we / make',
+          options: [
+            'We are make going to a science project next week.',
+            'We are going to make a science project next week.',
+            'Next week we going to are make a science project.',
+            'We going to are make a science project next week.',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Pola "be going to" yang benar adalah Subject (We) + to be (are) + going to + Verb 1 (make) + Object (a science project) + Time (next week).',
+          topicTag: 'Jumbled Words',
+        },
+        {
+          id: 'q-eng-gram8-10',
+          prompt:
+            'Arrange these jumbled words into a CORRECT sentence:\nspicy food / eat / does / my brother / not / usually',
+          options: [
+            'My brother does not usually eat spicy food.',
+            'My brother usually does eat not spicy food.',
+            'My brother not does usually eat spicy food.',
+            'Does my brother not usually eat spicy food.',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Posisi adverb of frequency "usually" dalam kalimat negatif diletakkan di antara "does not" dan kata kerja utama ("eat").',
+          topicTag: 'Jumbled Words',
+        },
+        {
+          id: 'q-eng-gram8-11',
+          prompt: 'Dika usually ___ to school by bus, but right now his father ___ him by car.',
+          options: ['go - drives', 'goes - is driving', 'is going - drives', 'went - is driving'],
+          correctIndex: 1,
+          explanation:
+            'Bagian pertama adalah kebiasaan ("usually") dengan subjek tunggal Dika -> "goes". Bagian kedua sedang terjadi sekarang ("right now") -> "is driving".',
+          topicTag: 'Mixed Tenses',
+        },
+        {
+          id: 'q-eng-gram8-12',
+          prompt: "Last night, Alya ___ very hard for the quiz, so she ___ ready for tomorrow's test.",
+          options: ['studies - is', 'studied - will be', 'studying - will', 'study - was'],
+          correctIndex: 1,
+          explanation:
+            '"Last night" memakai Simple Past Tense ("studied"), sedangkan "tomorrow\'s test" diikuti kata sifat "ready" memakai Simple Future ("will be").',
+          topicTag: 'Mixed Tenses',
+        },
+        {
+          id: 'q-eng-gram8-13',
+          prompt: "Look! There ___ only ___ butter left in the fridge, so let's buy some more.",
+          options: ['are - a few', 'is - a little', 'is - a few', 'are - a little'],
+          correctIndex: 1,
+          explanation:
+            '"Butter" (mentega) adalah uncountable noun, sehingga selalu berpasangan dengan "There is" dan kata jumlah "a little" (bukan a few).',
+          topicTag: 'Quantifiers',
+        },
+        {
+          id: 'q-eng-gram8-14',
+          prompt: 'My twin sisters and I love reading. ___ favorite hobby ___ collecting comics.',
+          options: ['Our - is', 'Our - are', 'We - is', 'Their - are'],
+          correctIndex: 0,
+          explanation:
+            '"My twin sisters and I" setara "We", sehingga kepemilikannya adalah "Our". Subjek "Our favorite hobby" berbentuk tunggal (1 hobi), sehingga to be-nya adalah "is".',
+          topicTag: 'Pronouns & Agreement',
+        },
+        {
+          id: 'q-eng-gram8-15',
+          prompt: 'Which of the following sentences is 100% grammatically CORRECT?',
+          options: [
+            'Did your sister bought a new umbrella yesterday?',
+            'There are many informations in this encyclopedia.',
+            'The children are making paper boats by themselves right now.',
+            "He don't know where his blue backpack is.",
+          ],
+          correctIndex: 2,
+          explanation:
+            'Opsi C benar semua (children jamak -> are making -> themselves). Opsi A salah ("bought" harus "buy"), B salah ("information" uncountable -> "is much information"), D salah ("He" harus "doesn\'t").',
           topicTag: 'Error Check',
         },
       ],

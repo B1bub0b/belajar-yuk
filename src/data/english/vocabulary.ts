@@ -10,7 +10,7 @@ export const ENGLISH_VOCABULARY_ISLAND: Island = {
   surfaceTint: '#FEF3C7',
   unlockRequirement: {
     requiredIslandId: 'eng-reading',
-    minCompletedLevels: 1,
+    minCompletedLevels: 2,
   },
   levels: [
     {
@@ -174,15 +174,15 @@ export const ENGLISH_VOCABULARY_ISLAND: Island = {
       id: 'eng-vocab-2',
       islandId: 'eng-vocabulary',
       order: 2,
-      title: 'Level 2: Synonyms and Antonyms (Boss)',
-      subtitle: 'Boss Word Reef • Persamaan & Lawan Kata',
+      title: 'Level 2: Synonyms and Antonyms',
+      subtitle: 'Persamaan & Lawan Kata Dasar',
       isPlayable: true,
-      rewardCoins: 220,
+      rewardCoins: 150,
       monster: {
         name: 'Twin Lexicon Leviathan',
-        title: 'Boss Word Reef',
+        title: 'Guardian of Word Pairs',
         maxHp: 8,
-        accentColor: '#991B1B',
+        accentColor: '#D97706',
       },
       briefingCards: [
         {
@@ -328,6 +328,347 @@ export const ENGLISH_VOCABULARY_ISLAND: Island = {
           correctIndex: 1,
           explanation: 'Lawan kata dari "empty" (kosong) adalah "full" (penuh).',
           topicTag: 'Synonyms & Antonyms',
+        },
+      ],
+    },
+    {
+      id: 'eng-vocab-3',
+      islandId: 'eng-vocabulary',
+      order: 3,
+      title: 'Level 3: Time, Dates & Calendar Logic',
+      subtitle: 'Logika Durasi Jam, Kalender & Tahun Kabisat',
+      isPlayable: true,
+      rewardCoins: 160,
+      monster: {
+        name: 'Clockwork Riddle Master',
+        title: 'Keeper of Calendar Puzzles',
+        maxHp: 8,
+        accentColor: '#B45309',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-cal-1',
+          title: 'Jumlah Hari tiap Bulan & Tahun Kabisat',
+          summary: [
+            '• Bulan berjumlah 30 hari (cuma 4 bulan, hafalkan!): April, June, September, November.',
+            '• Bulan berjumlah 31 hari (7 bulan): January, March, May, July, August, October, December.',
+            '• February: 28 hari (tahun biasa -> total 365 hari) atau 29 hari (Leap Year / tahun kabisat setiap 4 tahun -> total 366 hari).',
+          ].join('\n'),
+          keyTip: 'Hanya 4 bulan yang berjumlah 30 hari: April, June, September, November.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-cal-2',
+          title: 'Trik Hitung Jam & Menit (Past vs To)',
+          summary: [
+            '• Lewat 1-30 menit -> pakai PAST (menit + past + jam sekarang). Contoh: 09:20 = twenty past nine.',
+            '• Lewat 31-59 menit -> pakai TO (sisa menit menuju jam berikutnya + to + jam berikutnya!). Contoh: 10:50 = ten to eleven (10 menit menuju jam 11).',
+            '• Hati-hati batas jam 12:',
+            '  - 12:00 AM = Midnight (tengah malam tepat).',
+            '  - 12:00 PM = Noon / Midday (siang bolong tepat).',
+          ].join('\n'),
+          keyTip: '12:00 AM = Midnight (tengah malam), sedangkan 12:00 PM = Noon (siang tepat).',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-cal-3',
+          title: 'Jebakan Logika Hari & Urutan Barisan',
+          summary: [
+            '• "The day before yesterday" = 2 hari yang lalu (-2).',
+            '• "The day after tomorrow" = lusa / 2 hari dari sekarang (+2).',
+            '• Soal barisan ("4th from the front in a line of 15"): Rumus posisi dari belakang = Total - Posisi + 1 (15 - 4 + 1 = 12th!).',
+          ].join('\n'),
+          keyTip: 'Rumus posisi barisan dari belakang: Total - Posisi depan + 1.',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-cal-1',
+          prompt:
+            'A cartoon movie starts at a quarter past two (02:15 PM) and lasts for 1 hour and 30 minutes. What time does the movie finish?',
+          options: ['A quarter past three', 'Half past three', 'A quarter to four', "Four o'clock"],
+          correctIndex: 2,
+          explanation:
+            '02:15 + 1 jam 30 menit = 03:45 PM. Dalam bahasa Inggris, 03:45 dibaca "a quarter to four" (kurang 15 menit jam 4).',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-2',
+          prompt: 'Today is Thursday, March 29th. What day and date will it be three days later?',
+          options: ['Saturday, March 31st', 'Sunday, March 32nd', 'Sunday, April 1st', 'Monday, April 2nd'],
+          correctIndex: 2,
+          explanation:
+            'Bulan Maret memiliki 31 hari! Hitung maju 3 hari: Jumat 30 Maret (+1) -> Sabtu 31 Maret (+2) -> Minggu 1 April (+3 = Sunday, April 1st).',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-3',
+          prompt: 'The school library opens at 07:30 AM and closes at 02:00 PM. How long is the library open each day?',
+          options: ['5 hours and 30 minutes', '6 hours', '6 hours and 30 minutes', '7 hours and 30 minutes'],
+          correctIndex: 2,
+          explanation:
+            'Dari 07:30 ke 12:30 = 5 jam; dari 12:30 ke 14:00 (02:00 PM) = 1 jam 30 menit. Total = 6 jam 30 menit.',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-4',
+          prompt:
+            'Exactly 12:00 at night (midnight) is written as 12:00 AM. How do we write exactly 12:00 in the middle of the day (noon)?',
+          options: ['12:00 AM', '12:00 PM', '00:00 AM', '24:00 AM'],
+          correctIndex: 1,
+          explanation:
+            '12:00 siang tepat (noon/midday) ditulis 12:00 PM, sedangkan 12:00 tengah malam (midnight) ditulis 12:00 AM.',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-5',
+          prompt: "My cousin's birthday is in the fifth month of the year, on the twenty-third day. When is her birthday?",
+          options: ['April 23rd', 'May 23rd', 'June 23rd', 'May 32nd'],
+          correctIndex: 1,
+          explanation: 'Bulan ke-5 adalah May (Mei), dan twenty-third adalah tanggal 23 ("23rd"), sehingga jawabannya May 23rd.',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-6',
+          prompt: 'Which group of months ALL have exactly 30 days?',
+          options: [
+            'January, March, May, July',
+            'April, June, September, November',
+            'February, April, June, August',
+            'March, June, October, December',
+          ],
+          correctIndex: 1,
+          explanation: 'Hanya 4 bulan yang memiliki tepat 30 hari: April, June, September, dan November.',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-7',
+          prompt:
+            'A train departs from Malang at 08:40 AM and arrives in Surabaya two hours and thirty-five minutes later. What time does it arrive?',
+          options: [
+            'Ten past eleven (11:10 AM)',
+            'A quarter past eleven (11:15 AM)',
+            'Half past eleven (11:30 AM)',
+            'A quarter to eleven (10:45 AM)',
+          ],
+          correctIndex: 1,
+          explanation: '08:40 + 2 jam = 10:40. Lalu 10:40 + 35 menit = 11:15 AM ("a quarter past eleven").',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-8',
+          prompt: 'What is the CORRECT spelling of the ordinal number "99th"?',
+          options: ['ninty-ninth', 'ninety-nineth', 'ninety-ninth', 'ninty-nineth'],
+          correctIndex: 2,
+          explanation:
+            "Angka 90 dieja \"ninety\" (tetap pakai huruf 'e'), sedangkan urutan ke-9 dieja \"ninth\" (tanpa huruf 'e'), jadi \"ninety-ninth\".",
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-9',
+          prompt: 'If the day BEFORE yesterday was Tuesday, what day is the day AFTER tomorrow?',
+          options: ['Thursday', 'Friday', 'Saturday', 'Sunday'],
+          correctIndex: 2,
+          explanation:
+            'Dua hari lalu = Tuesday -> Kemarin = Wednesday -> Hari ini = Thursday -> Besok = Friday -> Lusa (day after tomorrow) = Saturday!',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-10',
+          prompt: 'Look at the clock: 10:50. How do we say this time in standard British English?',
+          options: ['Ten past ten', 'Fifty to eleven', 'Ten to eleven', 'Ten to ten'],
+          correctIndex: 2,
+          explanation: '10:50 berarti 10 menit lagi menuju pukul 11, sehingga dibaca "ten to eleven".',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-11',
+          prompt:
+            'A leap year (tahun kabisat) occurs every four years, such as 2024 and 2028, when February has 29 days. How many total days are in a leap year?',
+          options: ['364 days', '365 days', '366 days', '367 days'],
+          correctIndex: 2,
+          explanation:
+            'Tahun biasa memiliki 365 hari, sedangkan tahun kabisat bertambah 1 hari di bulan Februari menjadi 366 hari.',
+          topicTag: 'Time & Calendar Logic',
+        },
+        {
+          id: 'q-eng-cal-12',
+          prompt:
+            "Fifteen students are standing in a straight line. Budi is the 4th student from the front. What is Budi's position from the back?",
+          options: ['11th (eleventh)', '12th (twelfth)', '13th (thirteenth)', '10th (tenth)'],
+          correctIndex: 1,
+          explanation:
+            'Rumus posisi dari belakang = Total - Posisi depan + 1 = 15 - 4 + 1 = 12, yaitu "12th (twelfth)"!',
+          topicTag: 'Time & Calendar Logic',
+        },
+      ],
+    },
+    {
+      id: 'eng-vocab-4',
+      islandId: 'eng-vocabulary',
+      order: 4,
+      title: 'Level 4: Olympiad Synonyms & Antonyms (Boss)',
+      subtitle: 'Boss Word Reef • Kosakata Tingkat Olimpiade',
+      isPlayable: true,
+      rewardCoins: 230,
+      monster: {
+        name: 'Lord of Lexicons',
+        title: 'Boss Word Reef',
+        maxHp: 8,
+        accentColor: '#991B1B',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-syn2-1',
+          title: 'Kosakata Level Olimpiade: Grup Sifat & Kondisi',
+          summary: [
+            '• Exhausted = sangat lelah (extremely tired) | Energetic = penuh tenaga.',
+            '• Fragile = mudah pecah/rapuh <-> Sturdy / Strong = kokoh/kuat.',
+            '• Scarce = langka/sedikit <-> Abundant / Plentiful = melimpah.',
+            '• Gloomy = suram/mendung <-> Bright / Cheerful = cerah/ceria.',
+            '• Vivid = terang/jelas warnanya <-> Dull / Faded = kusam/pudar.',
+          ].join('\n'),
+          keyTip: 'Hafalkan pasangan HOTS: fragile <-> sturdy, scarce <-> abundant, vivid <-> dull.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-syn2-2',
+          title: 'Kosakata Level Olimpiade: Grup Karakter & Aksi',
+          summary: [
+            '• Timid = pemalu/penakut (shy/fearful) <-> Bold / Brave = berani.',
+            '• Diligent = rajin (hardworking) <-> Lazy = malas.',
+            '• Cautious = berhati-hati (careful) <-> Careless = ceroboh.',
+            '• Fierce = ganas/buas <-> Gentle / Tame = lembut/jinak.',
+            '• Persistent = gigih/pantang menyerah (determined) | Wealthy = kaya (rich) | Vanish = menghilang (disappear).',
+          ].join('\n'),
+          keyTip: 'Ingat sinonim penting: cautious = careful, vanish = disappear, persistent = determined.',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-syn2-3',
+          title: 'Strategi Anti-Terkecoh',
+          summary: [
+            '• Sebelum memilih A-D, cek ulang perintahnya apakah meminta SYNONYM (similar/closest meaning) atau ANTONYM (opposite meaning)!',
+            '• Uji pilihan jawaban dengan memasukkannya langsung ke dalam kalimat soal apakah maknanya nyambung (untuk synonym) atau berlawanan (untuk antonym).',
+          ].join('\n'),
+          keyTip: 'Selalu substitusikan opsi ke kalimat soal untuk memastikan maknanya tepat.',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-syn2-1',
+          prompt:
+            'After running five laps around the school field, Raka felt completely EXHAUSTED. What is the synonym of "exhausted"?',
+          options: ['Energetic', 'Extremely tired', 'Very hungry', 'Cheerful'],
+          correctIndex: 1,
+          explanation: '"Exhausted" berarti sangat lelah atau kehabisan tenaga ("extremely tired").',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-2',
+          prompt:
+            'Please carry this crystal glass vase carefully because it is very FRAGILE. What is the antonym (opposite) of "fragile"?',
+          options: ['Delicate', 'Thin', 'Strong and sturdy', 'Expensive'],
+          correctIndex: 2,
+          explanation: '"Fragile" berarti rapuh/mudah pecah, sehingga lawan katanya adalah "strong and sturdy" (kuat dan kokoh).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-3',
+          prompt:
+            'The little white rabbit was too TIMID to come out of its box when strangers walked by. What is the synonym of "timid"?',
+          options: ['Brave and loud', 'Shy and fearful', 'Fast and wild', 'Angry and hungry'],
+          correctIndex: 1,
+          explanation: '"Timid" artinya penakut atau sangat pemalu ("shy and fearful").',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-4',
+          prompt: 'In the middle of the dry desert, fresh drinking water is very SCARCE. What is the antonym of "scarce"?',
+          options: ['Rare', 'Little', 'Abundant', 'Dirty'],
+          correctIndex: 2,
+          explanation: '"Scarce" berarti langka atau sangat sedikit, sehingga lawan katanya adalah "abundant" (melimpah ruah).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-5',
+          prompt:
+            'As the warm morning sun rose, the thick white fog began to VANISH slowly. Which word has the CLOSEST meaning to "vanish"?',
+          options: ['Appear', 'Grow', 'Disappear', 'Freeze'],
+          correctIndex: 2,
+          explanation: '"Vanish" artinya lenyap atau menghilang secara perlahan ("disappear").',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-6',
+          prompt:
+            'Sinta is a DILIGENT student who always reviews her English notes every evening. What is the antonym of "diligent"?',
+          options: ['Hardworking', 'Clever', 'Lazy', 'Neat'],
+          correctIndex: 2,
+          explanation: '"Diligent" berarti rajin dan tekun, jadi lawan katanya (antonym) adalah "lazy" (malas).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-7',
+          prompt:
+            'Be CAUTIOUS when crossing that busy street because many motorcycles pass by quickly! The synonym of "cautious" is...',
+          options: ['Careless', 'Careful', 'Curious', 'Hurried'],
+          correctIndex: 1,
+          explanation: '"Cautious" berarti waspada atau berhati-hati ("careful"). Lawan katanya adalah "careless" (ceroboh).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-8',
+          prompt: 'The sky looked dark and GLOOMY before the heavy storm, unlike yesterday when it was...',
+          options: ['cloudy and grey', 'bright and cheerful', 'stormy and wet', 'cold and misty'],
+          correctIndex: 1,
+          explanation:
+            'Kata "unlike" (tidak seperti) menandakan lawan kata. Lawan kata "gloomy" (suram/mendung) adalah "bright and cheerful" (cerah dan ceria).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-9',
+          prompt: 'The FIERCE lion roared loudly to protect its territory in the savanna. What is the antonym of "fierce"?',
+          options: ['Wild and scary', 'Strong and fast', 'Gentle and tame', 'Loud and angry'],
+          correctIndex: 2,
+          explanation: '"Fierce" artinya ganas atau buas, sehingga lawan katanya adalah "gentle and tame" (lembut dan jinak).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-10',
+          prompt:
+            'Mr. Surya is a WEALTHY businessman, yet he lives simply and loves donating to orphanages. What is the synonym of "wealthy"?',
+          options: ['Poor', 'Rich', 'Stingy', 'Famous'],
+          correctIndex: 1,
+          explanation: '"Wealthy" berarti kaya raya ("rich").',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-11',
+          prompt:
+            'The young artist painted a VIVID picture of a tropical coral reef full of glowing colors. What is the antonym of "vivid"?',
+          options: ['Bright and lively', 'Colorful and sharp', 'Dull and faded', 'Huge and detailed'],
+          correctIndex: 2,
+          explanation:
+            '"Vivid" berarti cerah, tajam, dan hidup warnanya; lawan katanya adalah "dull and faded" (kusam dan pudar).',
+          topicTag: 'Olympiad Vocabulary',
+        },
+        {
+          id: 'q-eng-syn2-12',
+          prompt:
+            'Despite failing his first two science experiments, Kevin remained PERSISTENT until his project finally worked. The word "persistent" is closest in meaning to...',
+          options: [
+            'Determined and never giving up',
+            'Easily bored and impatient',
+            'Afraid of trying new things',
+            'Forgetful and careless',
+          ],
+          correctIndex: 0,
+          explanation:
+            '"Persistent" berarti gigih, tekun, dan pantang menyerah ("determined and never giving up").',
+          topicTag: 'Olympiad Vocabulary',
         },
       ],
     },

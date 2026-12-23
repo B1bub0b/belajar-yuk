@@ -18,6 +18,24 @@ const PASSAGE_BREAKFAST =
 const PASSAGE_QUIZ =
   'Two weeks ago, our school held an annual English Quiz Competition. I joined the contest with my teammates, Dika and Sari. In the first round, we felt nervous because the questions were tricky. However, we worked together calmly and answered almost every question correctly in the final round. In the end, our team won first place and received a shiny golden trophy. We were overjoyed!';
 
+const PASSAGE_KOMODO =
+  'The Komodo dragon is the largest living lizard on Earth. It lives natively on Komodo Island and a few neighboring islands in East Nusa Tenggara, Indonesia. An adult Komodo dragon can grow up to three meters long and weigh around seventy kilograms. It has rough dark scaly skin, sharp claws, and a long forked yellow tongue to smell prey from several kilometers away. Komodo dragons are fierce carnivores that hunt deer and wild pigs. Today, they are protected in Komodo National Park because they are an endangered species.';
+
+const PASSAGE_BROMO =
+  'Mount Bromo is one of the most famous active volcanoes in East Java, Indonesia. Standing 2,329 meters above sea level inside Bromo Tengger Semeru National Park, it is surrounded by a vast plain called the Sea of Sand. Every morning before dawn, tourists ride four-wheel-drive jeeps across the misty sand to watch a breathtaking sunrise. Afterward, visitors can hike or ride a horse and climb more than 250 concrete stairs to peer into the smoking crater. Because the mountain air is freezing cold, travelers always wear thick jackets, woolen hats, and scarves.';
+
+const PASSAGE_HASAN =
+  'Grandpa Hasan is a 68-year-old carpenter who owns a cozy wooden workshop behind his house. Whenever I step inside, the room smells wonderfully of fresh pine wood and varnish. Neat rows of hammers, saws, measuring tapes, and chisels hang carefully on the wooden wall. Even though his hair is silver and his hands are wrinkled, Grandpa Hasan works with great patience. Every weekend, he carves cute wooden trains and spinning tops to give for free to children in our neighborhood. Everyone admires his kindness and skill.';
+
+const PASSAGE_CAMPING =
+  'Last month, my scout troop went camping in Coban Rondo pine forest. On the first afternoon, we pitched our tents and collected dry twigs for a campfire. Suddenly, dark clouds covered the sky and heavy rain poured down for two hours. Water started leaking into our tents, so our scout leader quickly moved us into a wooden shelter nearby. Even though we could not light the campfire, we drank warm ginger tea, sang scout songs, and played riddles together. In the end, the unexpected rain made our friendship even stronger.';
+
+const PASSAGE_SCIENCE_FAIR =
+  "Three weeks ago, my partner Kevin and I joined our school's annual Science Fair. We spent a week building a mini robot from cardboard boxes, plastic bottle caps, and a small toy motor. Two days before the fair, one of the robot's wheels snapped while we were testing it on the floor. We felt panicked at first, but we stayed calm and replaced the broken wheel using a stronger plastic lid and hot glue. On competition day, our robot rolled smoothly across the table and picked up paper clips. The judges praised our creativity and awarded us second place!";
+
+const PASSAGE_BOOK_FAIR =
+  "Yesterday afternoon, I visited the City Book Fair with my older sister, Maya. The exhibition hall was packed with hundreds of excited visitors. While I was busy reading a colorful encyclopedia about planets, I turned around and realized Maya had disappeared! Instead of crying or running around aimlessly, I remembered my mother's advice. I walked straight to the Information Desk near the main entrance and politely told the staff my sister's name. Five minutes later, an announcement echoed through the speaker, and Maya hurried over looking deeply relieved. That day, I learned how important it is to stay calm in a crowd.";
+
 export const ENGLISH_READING_ISLAND: Island = {
   id: 'eng-reading',
   name: 'Story Bay',
@@ -230,15 +248,15 @@ export const ENGLISH_READING_ISLAND: Island = {
       id: 'eng-read-2',
       islandId: 'eng-reading',
       order: 2,
-      title: 'Level 2 (Boss): Recount Text',
-      subtitle: 'Boss Pulau 2: Retelling Past Experiences',
+      title: 'Level 2: Recount Text',
+      subtitle: 'Retelling Past Experiences',
       isPlayable: true,
-      rewardCoins: 220,
+      rewardCoins: 150,
       monster: {
         name: 'Chronicle Dragon',
-        title: 'Boss Story Bay',
+        title: 'Guardian of Past Stories',
         maxHp: 8,
-        accentColor: '#991B1B',
+        accentColor: '#0369A1',
       },
       briefingCards: [
         {
@@ -409,6 +427,442 @@ export const ENGLISH_READING_ISLAND: Island = {
           correctIndex: 2,
           explanation: 'Karena menceritakan peristiwa yang telah terjadi di masa lalu, Recount Text didominasi oleh Simple Past Tense (Verb 2).',
           topicTag: 'Language Feature',
+        },
+      ],
+    },
+    {
+      id: 'eng-read-3',
+      islandId: 'eng-reading',
+      order: 3,
+      title: 'Level 3: Descriptive Text II (Olympiad Reading)',
+      subtitle: 'Inference, Main Idea & Context Clues',
+      isPlayable: true,
+      rewardCoins: 160,
+      monster: {
+        name: 'Mirage Sphinx',
+        title: 'Riddler of Hidden Meanings',
+        maxHp: 8,
+        accentColor: '#0B3954',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-desc2-1',
+          title: 'Membaca Tersirat (Inference) & Main Idea',
+          summary: [
+            '• Soal Olimpiade jarang hanya menyalin kalimat persis dari teks. Sering muncul pertanyaan:',
+            '  - "What is the main idea of the text?" -> Cari topik besar yang merangkum SELURUH paragraf, bukan detail kecil saja.',
+            '  - "What can we infer about...?" -> Tarik kesimpulan logis dari petunjuk di teks (misal: "wear thick jackets" -> artinya udaranya sangat dingin).',
+          ].join('\n'),
+          keyTip: 'Main Idea = topik besar seluruh paragraf; Inference = kesimpulan logis dari petunjuk teks.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-desc2-2',
+          title: 'Jebakan "TRUE" vs "NOT TRUE"',
+          summary: [
+            '• Baca kata kunci dengan sangat teliti!',
+            '  - "Which statement is TRUE?" -> Cari 1 pernyataan yang SESUAI isi teks.',
+            '  - "Which statement is NOT TRUE / EXCEPT?" -> Cari 1 pernyataan yang SALAH atau tidak sesuai isi teks.',
+          ].join('\n'),
+          keyTip: 'Waspadai kata NOT TRUE atau EXCEPT: artinya kamu harus mencari pernyataan yang bertentangan dengan teks.',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-desc2-3',
+          title: 'Menebak Kata Baru & Kata Ganti (Reference)',
+          summary: [
+            '• Jika ada kosakata baru (misalnya "endangered" atau "breathtaking"), baca 1 kalimat sebelum dan sesudahnya untuk menebak artinya dari konteks.',
+            '• Jika ditanya "The word \'he / it / they\' refers to...", mundur ke kalimat sebelumnya untuk mencari subjek yang dimaksud.',
+          ].join('\n'),
+          keyTip: 'Untuk soal "refers to", selalu cek subjek pada kalimat tepat sebelumnya.',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-desc2-1',
+          passage: PASSAGE_KOMODO,
+          prompt: 'What is the main idea of the passage above?',
+          options: [
+            'How to travel safely to East Nusa Tenggara',
+            'The physical features, habitat, and diet of the Komodo dragon',
+            'The difference between deer and wild pigs in Indonesia',
+            'Why lizards like sleeping under warm rocks',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Keseluruhan teks membahas ciri fisik, habitat, makanan, dan status perlindungan Komodo dragon secara menyeluruh.',
+          topicTag: 'Main Idea',
+        },
+        {
+          id: 'q-eng-desc2-2',
+          passage: PASSAGE_KOMODO,
+          prompt: 'How does a Komodo dragon detect its prey from several kilometers away?',
+          options: [
+            'By listening with its huge ears',
+            'By climbing tall trees to see far ahead',
+            'By using its long forked yellow tongue to smell',
+            'By following the sound of the ocean waves',
+          ],
+          correctIndex: 2,
+          explanation:
+            'Pada kalimat keempat dijelaskan bahwa Komodo memiliki "a long forked yellow tongue to smell prey from several kilometers away".',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc2-3',
+          passage: PASSAGE_KOMODO,
+          prompt:
+            '"Today, they are protected in Komodo National Park because they are an endangered species." The word "endangered" is closest in meaning to...',
+          options: [
+            'Easy to find everywhere',
+            'At serious risk of disappearing forever',
+            'Very friendly as a house pet',
+            'Able to live underwater',
+          ],
+          correctIndex: 1,
+          explanation:
+            '"Endangered" berarti terancam punah (berisiko hilang selamanya), itulah sebabnya mereka dilindungi di taman nasional.',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-desc2-4',
+          passage: PASSAGE_KOMODO,
+          prompt: 'Which of the following statements is TRUE according to the text?',
+          options: [
+            'Komodo dragons are carnivores that hunt deer and wild pigs.',
+            'Komodo dragons live natively on the island of Sumatra.',
+            'Komodo dragons have smooth white skin and short tails.',
+            'Adult Komodo dragons usually weigh less than five kilograms.',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Teks menyebutkan "Komodo dragons are fierce carnivores that hunt deer and wild pigs." Opsi lain bertentangan dengan fakta teks.',
+          topicTag: 'True / False',
+        },
+        {
+          id: 'q-eng-desc2-5',
+          passage: PASSAGE_BROMO,
+          prompt: 'Why do travelers always wear thick jackets, woolen hats, and scarves at Mount Bromo?',
+          options: [
+            'Because the sun is very hot at dawn',
+            'Because the mountain air there is freezing cold',
+            'Because the national park rules require uniforms',
+            'Because it rains heavily every single hour',
+          ],
+          correctIndex: 1,
+          explanation: 'Kalimat terakhir menjelaskan alasannya secara langsung: "Because the mountain air is freezing cold..."',
+          topicTag: 'Cause & Reason',
+        },
+        {
+          id: 'q-eng-desc2-6',
+          passage: PASSAGE_BROMO,
+          prompt: "How do visitors reach the top edge of Mount Bromo's smoking crater?",
+          options: [
+            'By driving their jeeps straight into the crater',
+            'By taking a cable car over the trees',
+            'By climbing more than 250 concrete stairs',
+            'By swimming across a cold lake',
+          ],
+          correctIndex: 2,
+          explanation: 'Pada kalimat keempat tertulis "climb more than 250 concrete stairs to peer into the smoking crater."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc2-7',
+          passage: PASSAGE_BROMO,
+          prompt: 'The word "breathtaking" in "watch a breathtaking sunrise" has a similar meaning to...',
+          options: [
+            'Extremely beautiful and amazing',
+            'Boring and ordinary',
+            'Difficult to breathe because of dust',
+            'Dark and frightening',
+          ],
+          correctIndex: 0,
+          explanation:
+            '"Breathtaking" adalah ungkapan untuk pemandangan yang sangat indah dan memukau ("extremely beautiful and amazing").',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-desc2-8',
+          passage: PASSAGE_BROMO,
+          prompt: 'Which statement is NOT TRUE based on the text?',
+          options: [
+            'Mount Bromo is located in East Java, Indonesia.',
+            'The volcano stands 2,329 meters above sea level.',
+            'Mount Bromo is surrounded by a plain called the Sea of Sand.',
+            'Mount Bromo is an extinct mountain that no longer produces smoke.',
+          ],
+          correctIndex: 3,
+          explanation:
+            'Pernyataan D SALAH karena teks menyatakan Mount Bromo adalah gunung berapi aktif ("active volcano") dengan kawah yang berasap ("smoking crater").',
+          topicTag: 'True / False',
+        },
+        {
+          id: 'q-eng-desc2-9',
+          passage: PASSAGE_HASAN,
+          prompt: "What can we infer about Grandpa Hasan's personality from the passage?",
+          options: [
+            'He is impatient and dislikes noisy children.',
+            'He is organized, patient, and generous.',
+            'He only makes toys to sell at high prices.',
+            'He prefers working inside a modern factory.',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Dari petunjuk alat yang tersusun rapi ("neat rows"), bekerja sabar ("great patience"), dan memberi mainan gratis ke anak tetangga ("give for free"), kita bisa menyimpulkan ia rapi, sabar, dan dermawan.',
+          topicTag: 'Inference',
+        },
+        {
+          id: 'q-eng-desc2-10',
+          passage: PASSAGE_HASAN,
+          prompt: '"...he carves cute wooden trains and spinning tops..." The word "he" in this sentence refers to...',
+          options: ['Grandpa Hasan', 'The writer', "A neighbor's child", 'The toy seller'],
+          correctIndex: 0,
+          explanation: 'Subjek yang dibicarakan pada kalimat sebelumnya dan yang ahli mengukir kayu adalah Grandpa Hasan.',
+          topicTag: 'Pronoun Reference',
+        },
+        {
+          id: 'q-eng-desc2-11',
+          passage: PASSAGE_HASAN,
+          prompt: "What does Grandpa Hasan's workshop smell like?",
+          options: [
+            'Freshly baked bread and honey',
+            'Wet grass and rainwater',
+            'Fresh pine wood and varnish',
+            'Paint and old paper',
+          ],
+          correctIndex: 2,
+          explanation: 'Pada kalimat kedua disebutkan "the room smells wonderfully of fresh pine wood and varnish."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc2-12',
+          passage: PASSAGE_HASAN,
+          prompt:
+            'The very first sentence, "Grandpa Hasan is a 68-year-old carpenter who owns a cozy wooden workshop behind his house," serves as which part of a Descriptive Text?',
+          options: ['Identification', 'Orientation', 'Re-orientation', 'Complication'],
+          correctIndex: 0,
+          explanation:
+            'Kalimat pembuka yang mengenalkan sosok dan tempat spesifik yang akan dideskripsikan adalah bagian Identification pada Descriptive Text.',
+          topicTag: 'Generic Structure',
+        },
+      ],
+    },
+    {
+      id: 'eng-read-4',
+      islandId: 'eng-reading',
+      order: 4,
+      title: 'Level 4: Recount Text II (Boss)',
+      subtitle: 'Boss Story Bay • Olympiad Reading Comprehension',
+      isPlayable: true,
+      rewardCoins: 230,
+      monster: {
+        name: 'Emperor of Chronicles',
+        title: 'Boss Story Bay',
+        maxHp: 8,
+        accentColor: '#991B1B',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-rec2-1',
+          title: 'Menentukan Urutan Kejadian (Sequence of Events)',
+          summary: [
+            '• Soal Olimpiade Recount sering menanyakan: "Which event happened FIRST / LAST?" atau "What did they do right AFTER...?"',
+            '• Tandai kata penghubung urutan: First, Initially, Then, Suddenly, Before, After that, Finally, In the end.',
+          ].join('\n'),
+          keyTip: 'Ikuti kata penanda waktu (First, Then, Finally) untuk mengurutkan kejadian dengan tepat.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-rec2-2',
+          title: 'Menentukan Judul & Pesan Moral (Best Title & Lesson)',
+          summary: [
+            '• Best Title (Judul Terbaik): harus mencakup inti seluruh cerita secara ringkas (bukan cuma detail satu kalimat).',
+            '• Perhatikan bagian akhir (Re-orientation) karena biasanya menyimpan perasaan penulis ("relieved", "proud", "grateful") dan pelajaran yang dipetik dari pengalaman itu.',
+          ].join('\n'),
+          keyTip: 'Kalimat penutup (Re-orientation) biasanya memuat perasaan akhir dan pelajaran dari cerita.',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-rec2-3',
+          title: 'Cek Sebab-Akibat (Cause and Effect)',
+          summary: [
+            '• Cari kata kunci sebab-akibat di dalam bacaan: because, so, therefore, since, even though (meskipun).',
+            '• Contoh: "Water leaked into our tent, SO our leader moved us..." -> Sebab: tenda bocor; Akibat: pindah ke pendopo kayu.',
+          ].join('\n'),
+          keyTip: 'Hubungkan kata "because" (sebab) dan "so" (akibat) agar tidak keliru menjawab pertanyaan "Why".',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-rec2-1',
+          passage: PASSAGE_CAMPING,
+          prompt: 'Why did the scout leader move the troop into a wooden shelter?',
+          options: [
+            'Because wild animals entered the campsite',
+            'Because heavy rain poured down and water leaked into their tents',
+            'Because they forgot to bring their tents from school',
+            'Because the ginger tea was only sold inside the shelter',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Kalimat keempat menjelaskan sebab-akibatnya: "Water started leaking into our tents, so our scout leader quickly moved us into a wooden shelter nearby."',
+          topicTag: 'Cause & Effect',
+        },
+        {
+          id: 'q-eng-rec2-2',
+          passage: PASSAGE_CAMPING,
+          prompt: 'What activities did the scouts do inside the wooden shelter?',
+          options: [
+            'They built a huge campfire and roasted corn',
+            'They went straight to sleep without talking',
+            'They drank warm ginger tea, sang scout songs, and played riddles',
+            'They packed their bags and walked home in the rain',
+          ],
+          correctIndex: 2,
+          explanation:
+            'Pada kalimat kelima tertulis "we drank warm ginger tea, sang scout songs, and played riddles together."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-rec2-3',
+          passage: PASSAGE_CAMPING,
+          prompt: 'What is the BEST title for the passage above?',
+          options: [
+            'A Memorable Rainy Camping Trip',
+            'How to Make Warm Ginger Tea',
+            'The History of Coban Rondo Forest',
+            'Buying a Brand New Camping Tent',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Judul "A Memorable Rainy Camping Trip" merangkum keseluruhan cerita kemah hujan yang tetap berkesan bagi penulis.',
+          topicTag: 'Best Title',
+        },
+        {
+          id: 'q-eng-rec2-4',
+          passage: PASSAGE_CAMPING,
+          prompt: 'Based on the last sentence, how did the writer feel about the camping trip overall?',
+          options: [
+            'Regretful because the rain ruined everything',
+            'Grateful and positive because it strengthened their friendship',
+            'Angry at the scout leader for choosing the forest',
+            'Scared to ever go camping again',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Kalimat penutup (Re-orientation) "the unexpected rain made our friendship even stronger" menunjukkan kesan positif dan bersyukur.',
+          topicTag: 'Inference',
+        },
+        {
+          id: 'q-eng-rec2-5',
+          passage: PASSAGE_SCIENCE_FAIR,
+          prompt: 'What problem did the writer and Kevin face two days before the Science Fair?',
+          options: [
+            'They lost their cardboard boxes at school',
+            "One of their robot's wheels snapped during testing",
+            'Their toy motor ran out of batteries on stage',
+            'Kevin caught a cold and could not attend',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Kalimat ketiga menyebutkan masalah mereka: "Two days before the fair, one of the robot\'s wheels snapped while we were testing it on the floor."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-rec2-6',
+          passage: PASSAGE_SCIENCE_FAIR,
+          prompt: 'How did the writer and Kevin fix their robot?',
+          options: [
+            'By buying an expensive metal robot from a store',
+            'By removing all the wheels so the robot could slide',
+            'By replacing the broken wheel with a stronger plastic lid and hot glue',
+            'By asking the judges to give them extra time',
+          ],
+          correctIndex: 2,
+          explanation:
+            'Pada kalimat keempat dijelaskan "we stayed calm and replaced the broken wheel using a stronger plastic lid and hot glue."',
+          topicTag: 'Problem & Solution',
+        },
+        {
+          id: 'q-eng-rec2-7',
+          passage: PASSAGE_SCIENCE_FAIR,
+          prompt: 'The word "snapped" in "one of the robot\'s wheels snapped" is closest in meaning to...',
+          options: ['Broke suddenly', 'Spun very fast', 'Shone brightly', 'Grew larger'],
+          correctIndex: 0,
+          explanation: '"Snapped" dalam konteks roda mainan berarti patah tiba-tiba ("broke suddenly").',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-rec2-8',
+          passage: PASSAGE_SCIENCE_FAIR,
+          prompt: 'Which event happened FIRST in the story?',
+          options: [
+            'They built a mini robot from recycled materials and a toy motor.',
+            'The judges awarded them second place.',
+            'They fixed the wheel using a plastic lid and hot glue.',
+            'The robot picked up paper clips smoothly on competition day.',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Urutan kronologisnya: (1) membangun robot selama seminggu -> (2) roda patah -> (3) memperbaiki dengan tutup plastik -> (4) demo di hari lomba dan juara 2.',
+          topicTag: 'Sequence of Events',
+        },
+        {
+          id: 'q-eng-rec2-9',
+          passage: PASSAGE_BOOK_FAIR,
+          prompt: 'What was the writer doing right before realizing Maya was gone?',
+          options: [
+            'Buying snacks near the entrance',
+            'Reading a colorful encyclopedia about planets',
+            'Talking to the security guard',
+            'Waiting outside in the parking lot',
+          ],
+          correctIndex: 1,
+          explanation:
+            'Kalimat ketiga menyebutkan "While I was busy reading a colorful encyclopedia about planets, I turned around and realized Maya had disappeared!"',
+          topicTag: 'Sequence of Events',
+        },
+        {
+          id: 'q-eng-rec2-10',
+          passage: PASSAGE_BOOK_FAIR,
+          prompt: 'What smart action did the writer take after getting separated from Maya?',
+          options: [
+            'Running outside into the street to search for her',
+            'Crying loudly next to the bookshelf',
+            'Walking straight to the Information Desk and asking the staff for help',
+            'Going home alone by bus',
+          ],
+          correctIndex: 2,
+          explanation:
+            'Penulis mengikuti nasihat ibunya dengan langsung menuju Information Desk dan meminta bantuan petugas membuat pengumuman.',
+          topicTag: 'Problem & Solution',
+        },
+        {
+          id: 'q-eng-rec2-11',
+          passage: PASSAGE_BOOK_FAIR,
+          prompt: '"The exhibition hall was packed with hundreds of excited visitors." The word "packed" means...',
+          options: ['Completely empty', 'Very crowded and full', 'Closed for repairs', 'Quiet and dark'],
+          correctIndex: 1,
+          explanation: '"Packed with..." berarti penuh sesak atau sangat ramai oleh pengunjung ("very crowded and full").',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-rec2-12',
+          passage: PASSAGE_BOOK_FAIR,
+          prompt: 'What important lesson did the writer learn from the experience?',
+          options: [
+            'Stay calm and ask official staff for help if separated in a crowded place',
+            'Never read books about planets at a book fair',
+            'Always run as fast as possible when looking for someone',
+            'Avoid visiting book fairs on weekends',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Kalimat penutup teks menegaskan bahwa tetap tenang di keramaian dan meminta bantuan petugas resmi adalah kunci keselamatan saat terpisah.',
+          topicTag: 'Moral / Lesson',
         },
       ],
     },
