@@ -10,7 +10,7 @@ interface GameStoreState extends PlayerProgress {
   resetProgress: () => void;
 }
 
-const DEFAULT_UNLOCKED_LEVEL_IDS = ['qh-level-1', 'aa-level-1', 'fq-level-1'];
+const DEFAULT_UNLOCKED_LEVEL_IDS = ['qh-level-1', 'aa-level-1', 'fq-level-1', 'ski-level-1'];
 
 const INITIAL_PROGRESS: PlayerProgress = {
   coins: 50,
