@@ -5,16 +5,27 @@ import {
   isCriticalAnswer,
   isPureArabicText,
   OPTION_LABELS,
-  SLOW_MOTION_SECONDS,
 } from '../../utils/battleUtils';
 
 interface QuestionCardProps {
   question: Question;
   slowMoRemaining: number;
+  timeLimit: number;
+  criticalThreshold: number;
+  timingBadge?: string;
   onAnswer: (selectedIndex: number) => void;
 }
 
-export function QuestionCard({ question, slowMoRemaining, onAnswer }: QuestionCardProps) {
+export function QuestionCard({
+  question,
+  slowMoRemaining,
+  timeLimit,
+  criticalThreshold,
+  timingBadge,
+  onAnswer,
+}: QuestionCardProps) {
+  const progressPercent = Math.max(0, Math.min(100, (slowMoRemaining / Math.max(1, timeLimit)) * 100));
+
   return (
     <motion.section
       key={question.id}
@@ -24,12 +35,19 @@ export function QuestionCard({ question, slowMoRemaining, onAnswer }: QuestionCa
       aria-label="Soal Pilihan Ganda"
       className="tactile-card rounded-2xl p-3 sm:p-5 space-y-2.5 sm:space-y-3.5"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg bg-[#E6F7F5] border border-[#0B3954] text-[#0B3954]">
-          {question.topicTag}
-        </span>
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg bg-[#E6F7F5] border border-[#0B3954] text-[#0B3954]">
+            {question.topicTag}
+          </span>
+          {timingBadge && (
+            <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#E0F2FE] border border-[#0B3954] text-[#0369A1]">
+              {timingBadge}
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-2 shrink-0">
-          {isCriticalAnswer(slowMoRemaining) && (
+          {isCriticalAnswer(slowMoRemaining, timeLimit, criticalThreshold) && (
             <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#FEF3C7] border border-[#0B3954] text-[#92400E]">
               Critical +10
             </span>
@@ -44,7 +62,7 @@ export function QuestionCard({ question, slowMoRemaining, onAnswer }: QuestionCa
       <div className="w-full h-2 rounded-full bg-[#DCEEFB] border border-[#0B3954] overflow-hidden">
         <div
           className="h-full bg-[#F59E0B] transition-all duration-100"
-          style={{ width: `${(slowMoRemaining / SLOW_MOTION_SECONDS) * 100}%` }}
+          style={{ width: `${progressPercent}%` }}
         />
       </div>
 
@@ -57,7 +75,9 @@ export function QuestionCard({ question, slowMoRemaining, onAnswer }: QuestionCa
             </p>
           </div>
         )}
-        <p className="font-bold text-sm sm:text-base text-[#0B3954] leading-snug">{question.prompt}</p>
+        <p className="font-bold text-sm sm:text-base text-[#0B3954] leading-snug whitespace-pre-line">
+          {question.prompt}
+        </p>
         {question.arabicText && (
           <p
             className="font-arabic text-2xl sm:text-4xl text-center py-1.5 sm:py-2.5 px-3 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954] text-[#0B3954]"

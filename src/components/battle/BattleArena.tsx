@@ -1,6 +1,5 @@
 import { useBattleController } from '../../hooks/useBattleController';
 import type { Level } from '../../types/game';
-import { SLOW_MOTION_SECONDS } from '../../utils/battleUtils';
 import { BattleCanvas } from './BattleCanvas';
 import {
   BattleCounterBanner,
@@ -29,6 +28,9 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
     monsterHp,
     shield,
     slowMoRemaining,
+    currentTimeLimit,
+    currentCriticalThreshold,
+    timerBadgeLabel,
     lastHitCritical,
     lastMistake,
     summary,
@@ -88,7 +90,7 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
           monsterHp={monsterHp}
           shield={shield}
           slowMoRemaining={slowMoRemaining}
-          slowMoDuration={SLOW_MOTION_SECONDS}
+          slowMoDuration={currentTimeLimit}
           isCriticalHit={lastHitCritical}
           onProjectileLaunched={handleProjectileLaunched}
         />
@@ -103,6 +105,9 @@ export function BattleArena({ level, onExitToMap, onReplayBriefing }: BattleAren
           <QuestionCard
             question={currentQuestion}
             slowMoRemaining={slowMoRemaining}
+            timeLimit={currentTimeLimit}
+            criticalThreshold={currentCriticalThreshold}
+            timingBadge={timerBadgeLabel}
             onAnswer={handleAnswer}
           />
         )}

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Clock, Coins, FileText, Lock, Skull, Star, X } from 'lucide-react';
 import type { Level } from '../../types/game';
+import { TimerModeSelector } from '../shared/TimerModeSelector';
 import { MonsterNodeIcon } from './IslandIllustration';
 
 interface LevelDetailModalProps {
@@ -158,6 +159,8 @@ export function LevelDetailModal({
                         ))}
                       </span>
                     </div>
+
+                    <TimerModeSelector />
 
                     <button
                       type="button"

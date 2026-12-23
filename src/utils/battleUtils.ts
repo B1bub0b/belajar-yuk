@@ -1,11 +1,67 @@
-import type { BattleSummary, Question } from '../types/game';
+import type { BattleSummary, BattleTimerMode, Question } from '../types/game';
 
 export const SLOW_MOTION_SECONDS = 30;
-export const CRITICAL_HIT_REMAINING_THRESHOLD = 18;
+export const DEFAULT_CRITICAL_THRESHOLD_SECONDS = 12;
 export const CRITICAL_HIT_BONUS_COINS = 10;
 export const MAX_BATTLE_QUESTIONS = 8;
 export const BASE_SHIELD = 5;
 export const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
+
+export interface QuestionTiming {
+  timeLimit: number;
+  criticalThreshold: number;
+  badgeLabel?: string;
+}
+
+export function getQuestionTiming(
+  question?: Question,
+  timerMode: BattleTimerMode = 'default'
+): QuestionTiming {
+  if (timerMode !== 'default') {
+    return {
+      timeLimit: timerMode,
+      criticalThreshold: Math.round(timerMode * 0.4),
+      badgeLabel: `⏱️ ${timerMode}d`,
+    };
+  }
+
+  if (!question) {
+    return {
+      timeLimit: SLOW_MOTION_SECONDS,
+      criticalThreshold: DEFAULT_CRITICAL_THRESHOLD_SECONDS,
+    };
+  }
+
+  if (typeof question.timeLimitSeconds === 'number' && question.timeLimitSeconds > 0) {
+    const timeLimit = question.timeLimitSeconds;
+    return {
+      timeLimit,
+      criticalThreshold: Math.round(timeLimit * 0.4),
+      badgeLabel: timeLimit > SLOW_MOTION_SECONDS ? `⏱️ ${timeLimit}d` : undefined,
+    };
+  }
+
+  if (question.passage && question.passage.trim().length > 0) {
+    return {
+      timeLimit: 60,
+      criticalThreshold: 25,
+      badgeLabel: '📖 60d',
+    };
+  }
+
+  if (question.prompt.length >= 140 || question.prompt.includes('\n')) {
+    return {
+      timeLimit: 45,
+      criticalThreshold: 18,
+      badgeLabel: '⏱️ 45d',
+    };
+  }
+
+  return {
+    timeLimit: SLOW_MOTION_SECONDS,
+    criticalThreshold: DEFAULT_CRITICAL_THRESHOLD_SECONDS,
+  };
+}
 
 const ARABIC_REGEX = /[\u0600-\u06FF]/;
 const LATIN_REGEX = /[A-Za-z]/;
@@ -49,8 +105,13 @@ export function pickBattleQuestions(questions: Question[]): Question[] {
     .map(shuffleQuestionOptions);
 }
 
-export function isCriticalAnswer(slowMoRemaining: number): boolean {
-  return slowMoRemaining >= CRITICAL_HIT_REMAINING_THRESHOLD;
+export function isCriticalAnswer(
+  slowMoRemaining: number,
+  timeLimit: number = SLOW_MOTION_SECONDS,
+  criticalThreshold: number = DEFAULT_CRITICAL_THRESHOLD_SECONDS
+): boolean {
+  const elapsedSeconds = timeLimit - slowMoRemaining;
+  return elapsedSeconds <= criticalThreshold;
 }
 
 export function calculateBattleSummary(params: {

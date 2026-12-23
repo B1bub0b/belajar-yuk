@@ -4,6 +4,7 @@ import { ArrowLeft, BatteryCharging, BookOpen, CheckCircle2, ChevronLeft, Rocket
 import { playChargeSound } from '../../services/soundService';
 import { useGameStore } from '../../store/useGameStore';
 import type { Level } from '../../types/game';
+import { TimerModeSelector } from '../shared/TimerModeSelector';
 
 interface BriefingPhaseProps {
   level: Level;
@@ -180,6 +181,12 @@ export function BriefingPhase({ level, onBackToMap, onStartBattle }: BriefingPha
               <div className="p-3.5 rounded-xl bg-[#FEF3C7] border-2 border-[#B45309] text-sm font-bold text-[#0B3954]">
                 Tip Cepat: {currentCard.keyTip}
               </div>
+
+              {isFullyCharged && (
+                <div className="pt-1">
+                  <TimerModeSelector />
+                </div>
+              )}
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

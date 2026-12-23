@@ -14,7 +14,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     islandId: 'eng-treasure',
     order: 1,
     title: 'Level 1: Bronze Chest',
-    subtitle: 'Try Out CBT: 30 Soal • 25 Menit',
+    subtitle: 'Try Out CBT: 30 Soal • 30 Menit',
     isPlayable: true,
     rewardCoins: 200,
     monster: {
@@ -27,7 +27,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     questions: [],
     examConfig: {
       questionCount: 30,
-      durationSeconds: 1500,
+      durationSeconds: 1800,
       weights: ENGLISH_EXAM_WEIGHTS,
       tierLabel: 'Bronze',
     },
@@ -37,7 +37,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     islandId: 'eng-treasure',
     order: 2,
     title: 'Level 2: Silver Chest',
-    subtitle: 'Try Out CBT: 30 Soal • 22 Menit',
+    subtitle: 'Try Out CBT: 30 Soal • 27 Menit',
     isPlayable: true,
     rewardCoins: 250,
     monster: {
@@ -50,7 +50,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     questions: [],
     examConfig: {
       questionCount: 30,
-      durationSeconds: 1320,
+      durationSeconds: 1620,
       weights: ENGLISH_EXAM_WEIGHTS,
       tierLabel: 'Silver',
     },
@@ -60,7 +60,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     islandId: 'eng-treasure',
     order: 3,
     title: 'Level 3: Gold Chest',
-    subtitle: 'Try Out CBT: 30 Soal • 20 Menit',
+    subtitle: 'Try Out CBT: 30 Soal • 25 Menit',
     isPlayable: true,
     rewardCoins: 300,
     monster: {
@@ -73,7 +73,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     questions: [],
     examConfig: {
       questionCount: 30,
-      durationSeconds: 1200,
+      durationSeconds: 1500,
       weights: ENGLISH_EXAM_WEIGHTS,
       tierLabel: 'Gold',
     },
@@ -83,7 +83,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     islandId: 'eng-treasure',
     order: 4,
     title: 'Level 4: Treasure Crown',
-    subtitle: 'Try Out CBT: 30 Soal • 18 Menit',
+    subtitle: 'Try Out CBT: 30 Soal • 22 Menit',
     isPlayable: true,
     rewardCoins: 400,
     monster: {
@@ -96,7 +96,7 @@ const ENGLISH_TREASURE_LEVELS: ExamLevel[] = [
     questions: [],
     examConfig: {
       questionCount: 30,
-      durationSeconds: 1080,
+      durationSeconds: 1320,
       weights: ENGLISH_EXAM_WEIGHTS,
       tierLabel: 'Crown',
     },

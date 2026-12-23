@@ -2,6 +2,7 @@ import type { ExamLevelConfig } from './exam';
 import type { SubjectId } from './subject';
 
 export type IslandId = string;
+export type BattleTimerMode = 'default' | 30 | 45 | 60;
 
 export interface BriefingCard {
   id: string;
@@ -22,6 +23,7 @@ export interface Question {
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
   topicTag: string;
+  timeLimitSeconds?: number;
 }
 
 export interface MonsterProfile {
@@ -83,6 +85,7 @@ export interface PlayerProgress {
   purchasedItems: string[];
   equippedPlaneId: string;
   soundEnabled: boolean;
+  battleTimerMode: BattleTimerMode;
 }
 
 export type ActiveView =

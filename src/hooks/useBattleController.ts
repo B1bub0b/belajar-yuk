@@ -13,9 +13,9 @@ import type { ArenaPhase } from '../utils/battleCanvasRenderer';
 import {
   BASE_SHIELD,
   calculateBattleSummary,
+  getQuestionTiming,
   isCriticalAnswer,
   pickBattleQuestions,
-  SLOW_MOTION_SECONDS,
 } from '../utils/battleUtils';
 import { findNewlyUnlockedIsland } from '../utils/progressionUtils';
 import type { MistakeState } from '../components/battle/BattleFeedbackCards';
@@ -23,6 +23,7 @@ import type { MistakeState } from '../components/battle/BattleFeedbackCards';
 export function useBattleController(level: Level) {
   const equippedPlaneId = useGameStore((s) => s.equippedPlaneId);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
+  const battleTimerMode = useGameStore((s) => s.battleTimerMode);
   const toggleSound = useGameStore((s) => s.toggleSound);
   const completeLevel = useGameStore((s) => s.completeLevel);
 
@@ -39,7 +40,9 @@ export function useBattleController(level: Level) {
   const [monsterHp, setMonsterHp] = useState(maxMonsterHp);
   const [shield, setShield] = useState(maxShield);
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [slowMoRemaining, setSlowMoRemaining] = useState(SLOW_MOTION_SECONDS);
+  const [slowMoRemaining, setSlowMoRemaining] = useState(() =>
+    getQuestionTiming(battleQuestions[0], battleTimerMode).timeLimit
+  );
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [criticalCount, setCriticalCount] = useState(0);
@@ -55,7 +58,7 @@ export function useBattleController(level: Level) {
       setMonsterHp(nextQuestions.length);
       setShield(maxShield);
       setQuestionIndex(0);
-      setSlowMoRemaining(SLOW_MOTION_SECONDS);
+      setSlowMoRemaining(getQuestionTiming(nextQuestions[0], battleTimerMode).timeLimit);
       setCorrectCount(0);
       setWrongCount(0);
       setCriticalCount(0);
@@ -64,7 +67,7 @@ export function useBattleController(level: Level) {
       setSummary(null);
       setPhase('flying');
     },
-    [level.questions, maxShield]
+    [battleTimerMode, level.questions, maxShield]
   );
 
   useEffect(() => {
@@ -75,6 +78,9 @@ export function useBattleController(level: Level) {
 
   const currentQuestion: Question | undefined =
     battleQuestions.length > 0 ? battleQuestions[questionIndex % battleQuestions.length] : undefined;
+  const currentTiming = getQuestionTiming(currentQuestion, battleTimerMode);
+  const currentTimeLimit = currentTiming.timeLimit;
+  const currentCriticalThreshold = currentTiming.criticalThreshold;
 
   const finishBattle = useCallback(
     (
@@ -120,9 +126,9 @@ export function useBattleController(level: Level) {
   );
 
   const handleProjectileLaunched = useCallback(() => {
-    setSlowMoRemaining(SLOW_MOTION_SECONDS);
+    setSlowMoRemaining(currentTimeLimit);
     setPhase('slowmo');
-  }, []);
+  }, [currentTimeLimit]);
 
   const triggerMistake = useCallback(
     (reason: 'wrong' | 'timeout') => {
@@ -145,7 +151,11 @@ export function useBattleController(level: Level) {
       if (phase !== 'slowmo' || !currentQuestion) return;
 
       if (selectedIndex === currentQuestion.correctIndex) {
-        const isCritical = isCriticalAnswer(slowMoRemaining);
+        const isCritical = isCriticalAnswer(
+          slowMoRemaining,
+          currentTimeLimit,
+          currentCriticalThreshold
+        );
         if (isCritical) {
           playCriticalSound(soundEnabled);
         } else {
@@ -180,7 +190,9 @@ export function useBattleController(level: Level) {
     [
       correctCount,
       criticalCount,
+      currentCriticalThreshold,
       currentQuestion,
+      currentTimeLimit,
       finishBattle,
       monsterHp,
       phase,
@@ -251,6 +263,9 @@ export function useBattleController(level: Level) {
     monsterHp,
     shield,
     slowMoRemaining,
+    currentTimeLimit,
+    currentCriticalThreshold,
+    timerBadgeLabel: currentTiming.badgeLabel,
     lastHitCritical,
     lastMistake,
     summary,

@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { PlayerProgress } from '../types/game';
+import type { BattleTimerMode, PlayerProgress } from '../types/game';
 import type { SubjectId } from '../types/subject';
 
 interface GameStoreState extends PlayerProgress {
   setActiveSubject: (subjectId: SubjectId) => void;
+  setBattleTimerMode: (mode: BattleTimerMode) => void;
   completeLevel: (levelId: string, starsEarned: number, coinsEarned: number, nextLevelId?: string) => void;
   recordExamResult: (levelId: string, score: number, coinsEarned: number) => void;
   purchaseItem: (itemId: string, price: number) => boolean;
@@ -41,6 +42,7 @@ const INITIAL_PROGRESS: PlayerProgress = {
   purchasedItems: ['plane-buraq-basic'],
   equippedPlaneId: 'plane-buraq-basic',
   soundEnabled: true,
+  battleTimerMode: 'default',
 };
 
 export const useGameStore = create<GameStoreState>()(
@@ -50,6 +52,10 @@ export const useGameStore = create<GameStoreState>()(
 
       setActiveSubject: (subjectId) => {
         set({ activeSubjectId: subjectId });
+      },
+
+      setBattleTimerMode: (mode) => {
+        set({ battleTimerMode: mode });
       },
 
       completeLevel: (levelId, starsEarned, coinsEarned, nextLevelId) => {
@@ -129,6 +135,7 @@ export const useGameStore = create<GameStoreState>()(
           ...currentState,
           ...persisted,
           activeSubjectId: persisted?.activeSubjectId ?? currentState.activeSubjectId,
+          battleTimerMode: persisted?.battleTimerMode ?? currentState.battleTimerMode,
           examBestScores: {
             ...currentState.examBestScores,
             ...(persisted?.examBestScores ?? {}),
