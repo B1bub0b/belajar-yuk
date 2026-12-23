@@ -1,4 +1,6 @@
-export type IslandId = 'quran-hadits' | 'akidah-akhlak' | 'fiqih' | 'ski';
+import type { ExamLevelConfig } from './exam';
+
+export type IslandId = 'quran-hadits' | 'akidah-akhlak' | 'fiqih' | 'ski' | 'treasure';
 
 export interface BriefingCard {
   id: string;
@@ -38,6 +40,12 @@ export interface Level {
   monster: MonsterProfile;
   briefingCards: BriefingCard[];
   questions: Question[];
+  examConfig?: ExamLevelConfig;
+}
+
+export interface IslandUnlockRequirement {
+  requiredIslandId: string;
+  minCompletedLevels: number;
 }
 
 export interface Island {
@@ -48,6 +56,8 @@ export interface Island {
   landmark: string;
   themeColor: string;
   surfaceTint: string;
+  mode?: 'adventure' | 'exam';
+  unlockRequirement?: IslandUnlockRequirement;
   levels: Level[];
 }
 
@@ -65,6 +75,7 @@ export interface ShopItem {
 export interface PlayerProgress {
   coins: number;
   starsByLevel: Record<string, number>;
+  examBestScores: Record<string, number>;
   unlockedLevelIds: string[];
   purchasedItems: string[];
   equippedPlaneId: string;
@@ -75,6 +86,7 @@ export type ActiveView =
   | { screen: 'map' }
   | { screen: 'briefing'; levelId: string }
   | { screen: 'battle'; levelId: string }
+  | { screen: 'exam'; levelId: string }
   | { screen: 'shop' };
 
 export interface BattleSummary {
@@ -87,4 +99,5 @@ export interface BattleSummary {
   correctCount: number;
   wrongCount: number;
   remainingShield: number;
+  newlyUnlockedIslandName?: string;
 }

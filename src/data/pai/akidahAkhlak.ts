@@ -8,6 +8,10 @@ export const AKIDAH_AKHLAK_ISLAND: Island = {
     landmark: 'Mercusuar Amanah',
     themeColor: '#0B3954',
     surfaceTint: '#E9F2F8',
+    unlockRequirement: {
+      requiredIslandId: 'quran-hadits',
+      minCompletedLevels: 3,
+    },
     levels: [
       {
         id: 'aa-level-1',

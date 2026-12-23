@@ -8,6 +8,10 @@ export const SKI_ISLAND: Island = {
   landmark: 'Benteng Hijrah',
   themeColor: '#9A3412',
   surfaceTint: '#FFEDD5',
+  unlockRequirement: {
+    requiredIslandId: 'fiqih',
+    minCompletedLevels: 3,
+  },
   levels: [
     {
       id: 'ski-level-1',

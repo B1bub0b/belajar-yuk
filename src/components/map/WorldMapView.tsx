@@ -4,6 +4,7 @@ import { Coins, Compass, Lock, Plane, Star, Volume2, VolumeX } from 'lucide-reac
 import { getAllIslands } from '../../services/gameContentService';
 import { useGameStore } from '../../store/useGameStore';
 import type { Island, IslandId } from '../../types/game';
+import { getIslandUnlockStatus } from '../../utils/progressionUtils';
 import { IslandIllustration } from './IslandIllustration';
 import { IslandInfoSheet } from './IslandInfoSheet';
 import { OceanBackdrop } from './OceanBackdrop';
@@ -14,10 +15,11 @@ interface WorldMapViewProps {
 }
 
 const ISLAND_POSITIONS: Record<IslandId, string> = {
-  'quran-hadits': 'left-[26%] top-[16%] md:left-[20%] md:top-[32%]',
-  'akidah-akhlak': 'left-[74%] top-[34%] md:left-[42%] md:top-[58%]',
-  fiqih: 'left-[27%] top-[53%] md:left-[63%] md:top-[28%]',
-  ski: 'left-[73%] top-[71%] md:left-[83%] md:top-[56%]',
+  'quran-hadits': 'left-[25%] top-[14%] md:left-[16%] md:top-[38%]',
+  'akidah-akhlak': 'left-[74%] top-[29%] md:left-[38%] md:top-[62%]',
+  fiqih: 'left-[25%] top-[45%] md:left-[62%] md:top-[34%]',
+  ski: 'left-[74%] top-[60%] md:left-[84%] md:top-[58%]',
+  treasure: 'left-[50%] top-[78%] md:left-[44%] md:top-[21%]',
 };
 
 export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
@@ -52,6 +54,9 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
   };
 
   const selectedStars = selectedIsland ? getIslandStars(selectedIsland) : { earned: 0, max: 0 };
+  const selectedUnlockStatus = selectedIsland
+    ? getIslandUnlockStatus(selectedIsland, islands, starsByLevel)
+    : null;
 
   return (
     <motion.div
@@ -131,7 +136,8 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
 
         <div className="relative w-full h-full max-w-5xl mx-auto">
           {islands.map((island, idx) => {
-            const isUnlocked = island.levels.some((lvl) => lvl.isPlayable);
+            const unlockStatus = getIslandUnlockStatus(island, islands, starsByLevel);
+            const isUnlocked = unlockStatus.isUnlocked;
             const isSelected = selectedIslandId === island.id;
             const { earned, max } = getIslandStars(island);
 
@@ -167,12 +173,18 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
                     setSelectedIslandId(island.id);
                   }}
                   aria-pressed={isSelected}
-                  aria-label={`${island.name}, ${island.landmark}${isUnlocked ? `, ${earned} dari ${max} bintang` : ', segera hadir'}`}
+                  aria-label={`${island.name}, ${island.landmark}${
+                    isUnlocked
+                      ? `, ${earned} dari ${max} bintang`
+                      : unlockStatus.requiredCount > 0
+                        ? `, terkunci, progres ${unlockStatus.completedCount} dari ${unlockStatus.requiredCount} level`
+                        : ', segera hadir'
+                  }`}
                   className="group flex flex-col items-center focus-visible:outline-none"
                 >
                   <div
                     className={`relative rounded-3xl p-1 transition-all duration-200 ${
-                      isUnlocked ? 'opacity-100' : 'opacity-75 saturate-75'
+                      isUnlocked ? 'opacity-100' : 'opacity-70 saturate-50'
                     }`}
                     style={
                       isSelected
@@ -186,10 +198,16 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
                     />
                     {!isUnlocked && (
                       <span
-                        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#FFFDF7] border-2 border-[#0B3954] flex items-center justify-center"
+                        className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-[#FFFDF7] border-2 border-[#0B3954] flex items-center gap-1 text-[11px] font-extrabold text-[#0B3954] shadow-[0_2px_0_#0B3954]"
                         aria-hidden="true"
                       >
-                        <Lock className="w-3.5 h-3.5 text-[#475569]" />
+                        <Lock className="w-3 h-3 text-[#475569] shrink-0" />
+                        {unlockStatus.requiredCount > 0 && (
+                          <span>
+                            {Math.min(unlockStatus.completedCount, unlockStatus.requiredCount)}/
+                            {unlockStatus.requiredCount}
+                          </span>
+                        )}
                       </span>
                     )}
                   </div>
@@ -198,9 +216,11 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
                     className={`mt-1 px-2.5 py-1 rounded-xl border-2 border-[#0B3954] font-display font-bold text-xs sm:text-sm leading-tight whitespace-nowrap shadow-[0_3px_0_#0B3954] transition-colors ${
                       isSelected
                         ? 'bg-[#F59E0B] text-[#0B3954]'
-                        : isUnlocked
-                          ? 'bg-[#FFFDF7] text-[#0B3954] group-hover:bg-[#FEF3C7]'
-                          : 'bg-[#E2E8F0] text-[#334155]'
+                        : island.mode === 'exam'
+                          ? 'bg-[#FEF3C7] text-[#92400E] group-hover:bg-[#FDE68A]'
+                          : isUnlocked
+                            ? 'bg-[#FFFDF7] text-[#0B3954] group-hover:bg-[#FEF3C7]'
+                            : 'bg-[#E2E8F0] text-[#334155]'
                     }`}
                   >
                     {island.landmark}
@@ -213,6 +233,7 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
 
         <IslandInfoSheet
           island={selectedIsland}
+          unlockStatus={selectedUnlockStatus}
           earnedStars={selectedStars.earned}
           maxStars={selectedStars.max}
           onClose={() => setSelectedIslandId(null)}

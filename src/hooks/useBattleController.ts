@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getEquippedPlane, getNextLevelId } from '../services/gameContentService';
+import { getAllIslands, getEquippedPlane, getNextLevelId } from '../services/gameContentService';
 import {
   playCorrectSound,
   playCriticalSound,
@@ -17,6 +17,7 @@ import {
   pickBattleQuestions,
   SLOW_MOTION_SECONDS,
 } from '../utils/battleUtils';
+import { findNewlyUnlockedIsland } from '../utils/progressionUtils';
 import type { MistakeState } from '../components/battle/BattleFeedbackCards';
 
 export function useBattleController(level: Level) {
@@ -83,7 +84,7 @@ export function useBattleController(level: Level) {
       nextShield: number,
       nextCriticalCount: number
     ) => {
-      const result = calculateBattleSummary({
+      const baseResult = calculateBattleSummary({
         levelId: level.id,
         rewardCoins: level.rewardCoins,
         victory,
@@ -93,15 +94,25 @@ export function useBattleController(level: Level) {
         criticalCount: nextCriticalCount,
       });
 
+      let newlyUnlockedIslandName: string | undefined;
       if (victory) {
+        const newlyUnlocked = findNewlyUnlockedIsland(
+          level.id,
+          getAllIslands(),
+          useGameStore.getState().starsByLevel
+        );
+        newlyUnlockedIslandName = newlyUnlocked?.name;
         const nextLevelId = getNextLevelId(level.id);
-        completeLevel(level.id, result.starsEarned, result.coinsEarned, nextLevelId);
+        completeLevel(level.id, baseResult.starsEarned, baseResult.coinsEarned, nextLevelId);
         playVictorySound(soundEnabled);
       } else {
-        completeLevel(level.id, 0, result.coinsEarned);
+        completeLevel(level.id, 0, baseResult.coinsEarned);
       }
 
-      setSummary(result);
+      setSummary({
+        ...baseResult,
+        newlyUnlockedIslandName,
+      });
       setPhase(victory ? 'victory' : 'defeat');
     },
     [completeLevel, level.id, level.rewardCoins, soundEnabled]

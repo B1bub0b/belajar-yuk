@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Coins, Lock, Skull, Star, X } from 'lucide-react';
+import { Clock, Coins, FileText, Lock, Skull, Star, X } from 'lucide-react';
 import type { Level } from '../../types/game';
 import { MonsterNodeIcon } from './IslandIllustration';
 
@@ -7,6 +7,7 @@ interface LevelDetailModalProps {
   level: Level | null;
   isUnlocked: boolean;
   stars: number;
+  bestExamScore?: number;
   onClose: () => void;
   onStartLevel: (levelId: string) => void;
 }
@@ -15,9 +16,13 @@ export function LevelDetailModal({
   level,
   isUnlocked,
   stars,
+  bestExamScore,
   onClose,
   onStartLevel,
 }: LevelDetailModalProps) {
+  const isExam = Boolean(level?.examConfig);
+  const examMinutes = level?.examConfig ? Math.round(level.examConfig.durationSeconds / 60) : 0;
+
   return (
     <AnimatePresence>
       {level && (
@@ -69,40 +74,41 @@ export function LevelDetailModal({
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
-              <div className="p-3 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954] space-y-0.5">
-                <p className="font-bold text-[#294E66] flex items-center gap-1">
-                  <Skull className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
-                  <span>Monster Penjaga</span>
-                </p>
-                <p className="font-display font-bold text-[#0B3954]">{level.monster.name}</p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#FEF3C7] border-2 border-[#0B3954] space-y-0.5">
-                <p className="font-bold text-[#294E66] flex items-center gap-1">
-                  <Coins className="w-3.5 h-3.5 text-[#B45309]" aria-hidden="true" />
-                  <span>Hadiah Misi</span>
-                </p>
-                <p className="font-display font-bold text-[#B45309]">+{level.rewardCoins} Koin</p>
-              </div>
-            </div>
-
-            {isUnlocked ? (
+            {isExam && level.examConfig ? (
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#294E66]">
-                  <span>Rekor bintang terbaikmu:</span>
-                  <span className="inline-flex items-center gap-1">
-                    {[1, 2, 3].map((num) => (
-                      <Star
-                        key={num}
-                        className={`w-4 h-4 ${
-                          num <= stars ? 'text-[#B45309] fill-[#F59E0B]' : 'text-[#94A3B8]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </span>
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="p-2.5 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954] text-center space-y-0.5">
+                    <FileText className="w-4 h-4 text-[#0F766E] mx-auto" aria-hidden="true" />
+                    <p className="font-bold text-[#294E66]">Jumlah</p>
+                    <p className="font-display font-bold text-sm text-[#0B3954]">
+                      {level.examConfig.questionCount} Soal
+                    </p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954] text-center space-y-0.5">
+                    <Clock className="w-4 h-4 text-[#B45309] mx-auto" aria-hidden="true" />
+                    <p className="font-bold text-[#294E66]">Waktu</p>
+                    <p className="font-display font-bold text-sm text-[#0B3954]">{examMinutes} Menit</p>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-[#FEF3C7] border-2 border-[#0B3954] text-center space-y-0.5">
+                    <Coins className="w-4 h-4 text-[#B45309] mx-auto" aria-hidden="true" />
+                    <p className="font-bold text-[#294E66]">Maks Koin</p>
+                    <p className="font-display font-bold text-sm text-[#B45309]">+{level.rewardCoins}</p>
+                  </div>
                 </div>
+
+                <div className="p-3 rounded-xl bg-[#FEF3C7] border-2 border-[#0B3954] text-xs text-[#0B3954] space-y-1">
+                  <p className="font-extrabold">Aturan Ujian CBT:</p>
+                  <p>
+                    Soal diambil acak dari seluruh 4 pulau. Kamu bebas berpindah nomor, menandai ragu-ragu, dan
+                    nilai serta pembahasan tampil setelah ujian dikumpulkan.
+                  </p>
+                </div>
+
+                {bestExamScore !== undefined && (
+                  <p className="text-xs font-extrabold text-[#0F766E] text-center">
+                    Skor terbaikmu di paket ini: {bestExamScore}/100
+                  </p>
+                )}
 
                 <button
                   type="button"
@@ -113,15 +119,66 @@ export function LevelDetailModal({
                   }}
                   className="tactile-btn min-h-[48px] w-full rounded-xl bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B3954] font-display font-bold text-base"
                 >
-                  Mulai Briefing
+                  Mulai Ujian CBT
                 </button>
               </div>
             ) : (
-              <div className="p-3 rounded-xl bg-[#E2E8F0] border-2 border-[#64748B] text-center text-xs sm:text-sm font-bold text-[#334155]">
-                {level.isPlayable
-                  ? 'Selesaikan level sebelumnya untuk membuka misi ini.'
-                  : 'Level ini sedang disiapkan untuk iterasi berikutnya.'}
-              </div>
+              <>
+                <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div className="p-3 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954] space-y-0.5">
+                    <p className="font-bold text-[#294E66] flex items-center gap-1">
+                      <Skull className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
+                      <span>Monster Penjaga</span>
+                    </p>
+                    <p className="font-display font-bold text-[#0B3954]">{level.monster.name}</p>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-[#FEF3C7] border-2 border-[#0B3954] space-y-0.5">
+                    <p className="font-bold text-[#294E66] flex items-center gap-1">
+                      <Coins className="w-3.5 h-3.5 text-[#B45309]" aria-hidden="true" />
+                      <span>Hadiah Misi</span>
+                    </p>
+                    <p className="font-display font-bold text-[#B45309]">+{level.rewardCoins} Koin</p>
+                  </div>
+                </div>
+
+                {isUnlocked ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#294E66]">
+                      <span>Rekor bintang terbaikmu:</span>
+                      <span className="inline-flex items-center gap-1">
+                        {[1, 2, 3].map((num) => (
+                          <Star
+                            key={num}
+                            className={`w-4 h-4 ${
+                              num <= stars ? 'text-[#B45309] fill-[#F59E0B]' : 'text-[#94A3B8]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const levelId = level.id;
+                        onClose();
+                        onStartLevel(levelId);
+                      }}
+                      className="tactile-btn min-h-[48px] w-full rounded-xl bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B3954] font-display font-bold text-base"
+                    >
+                      Mulai Briefing
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-xl bg-[#E2E8F0] border-2 border-[#64748B] text-center text-xs sm:text-sm font-bold text-[#334155]">
+                    {level.isPlayable
+                      ? 'Selesaikan level sebelumnya untuk membuka misi ini.'
+                      : 'Level ini sedang disiapkan untuk iterasi berikutnya.'}
+                  </div>
+                )}
+              </>
             )}
           </motion.div>
         </motion.div>

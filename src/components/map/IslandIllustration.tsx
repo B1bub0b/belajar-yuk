@@ -84,6 +84,42 @@ export function IslandIllustration({ islandId, className = 'w-28 h-24' }: Island
     );
   }
 
+  if (islandId === 'treasure') {
+    return (
+      <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
+        <ellipse cx="70" cy="88" rx="60" ry="15" fill="#7DD3FC" opacity="0.72" />
+        <ellipse cx="70" cy="84" rx="54" ry="13" fill="#FDE68A" stroke="#0B3954" strokeWidth="3" />
+        <path
+          d="M22 82C30 61 46 53 70 53C94 53 110 61 118 82H22Z"
+          fill="#F59E0B"
+          stroke="#0B3954"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <rect x="44" y="42" width="52" height="30" rx="5" fill="#B45309" stroke="#0B3954" strokeWidth="3" />
+        <path
+          d="M42 44C42 32 50 26 70 26C90 26 98 32 98 44H42Z"
+          fill="#FBBF24"
+          stroke="#0B3954"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <line x1="44" y1="44" x2="96" y2="44" stroke="#0B3954" strokeWidth="3" />
+        <rect x="63" y="38" width="14" height="14" rx="3" fill="#FFFDF7" stroke="#0B3954" strokeWidth="2.5" />
+        <circle cx="70" cy="45" r="2.5" fill="#0B3954" />
+        <path
+          d="M54 22L60 12L70 19L80 12L86 22H54Z"
+          fill="#FDE047"
+          stroke="#0B3954"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="34" cy="74" r="5" fill="#FDE047" stroke="#0B3954" strokeWidth="2" />
+        <circle cx="106" cy="74" r="5" fill="#FDE047" stroke="#0B3954" strokeWidth="2" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
       <ellipse cx="70" cy="88" rx="58" ry="15" fill="#7DD3FC" opacity="0.7" />

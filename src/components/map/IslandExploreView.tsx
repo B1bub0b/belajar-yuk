@@ -24,11 +24,13 @@ export function IslandExploreView({
 }: IslandExploreViewProps) {
   const coins = useGameStore((s) => s.coins);
   const starsByLevel = useGameStore((s) => s.starsByLevel);
+  const examBestScores = useGameStore((s) => s.examBestScores);
   const unlockedLevelIds = useGameStore((s) => s.unlockedLevelIds);
   const equippedPlaneId = useGameStore((s) => s.equippedPlaneId);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const toggleSound = useGameStore((s) => s.toggleSound);
   const prefersReducedMotion = useReducedMotion();
+  const isExamIsland = island.mode === 'exam';
 
   const [selectedLevel, setSelectedLevel] = useState<Level | null>(null);
   const equippedPlane = getEquippedPlane(equippedPlaneId);
@@ -130,7 +132,9 @@ export function IslandExploreView({
               {island.name}
             </h1>
             <p className="text-xs sm:text-sm text-[#294E66]">
-              Pilih titik monster di jalur petualangan untuk memulai briefing dan bertempur.
+              {isExamIsland
+                ? 'Pilih paket peti Try Out CBT untuk simulasi ujian lengkap dengan timer global dan rapor per bidang.'
+                : 'Pilih titik monster di jalur petualangan untuk memulai briefing dan bertempur.'}
             </p>
           </div>
           <IslandIllustration islandId={island.id} className="w-20 h-16 sm:w-24 sm:h-20 shrink-0" />
@@ -224,20 +228,28 @@ export function IslandExploreView({
                   </span>
 
                   {isUnlocked ? (
-                    <div
-                      className="flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-[#EAF6FF] border border-[#0B3954]"
-                      aria-label={`${stars} dari 3 bintang`}
-                    >
-                      {[1, 2, 3].map((num) => (
-                        <Star
-                          key={num}
-                          className={`w-3.5 h-3.5 ${
-                            num <= stars ? 'text-[#B45309] fill-[#F59E0B]' : 'text-[#94A3B8]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
+                    isExamIsland ? (
+                      <span className="px-2 py-0.5 rounded-lg bg-[#FEF3C7] border border-[#0B3954] text-[11px] font-extrabold text-[#92400E]">
+                        {examBestScores[level.id] !== undefined
+                          ? `Rekor: ${examBestScores[level.id]}/100`
+                          : `${Math.round((level.examConfig?.durationSeconds ?? 1200) / 60)} Menit`}
+                      </span>
+                    ) : (
+                      <div
+                        className="flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-[#EAF6FF] border border-[#0B3954]"
+                        aria-label={`${stars} dari 3 bintang`}
+                      >
+                        {[1, 2, 3].map((num) => (
+                          <Star
+                            key={num}
+                            className={`w-3.5 h-3.5 ${
+                              num <= stars ? 'text-[#B45309] fill-[#F59E0B]' : 'text-[#94A3B8]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                    )
                   ) : (
                     <span className="text-[11px] font-bold text-[#475569]">
                       {level.isPlayable ? 'Terkunci' : 'Segera hadir'}
@@ -254,6 +266,7 @@ export function IslandExploreView({
         level={selectedLevel}
         isUnlocked={isSelectedUnlocked}
         stars={selectedStars}
+        bestExamScore={selectedLevel ? examBestScores[selectedLevel.id] : undefined}
         onClose={() => setSelectedLevel(null)}
         onStartLevel={onStartLevel}
       />

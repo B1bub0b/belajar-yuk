@@ -48,6 +48,15 @@ export function BattleResultCard({
         ))}
       </div>
 
+      {summary.newlyUnlockedIslandName && (
+        <div
+          role="status"
+          className="p-3 rounded-xl bg-[#FEF3C7] border-2 border-[#B45309] text-sm sm:text-base font-display font-bold text-[#92400E]"
+        >
+          🎉 {summary.newlyUnlockedIslandName} Sekarang Terbuka!
+        </div>
+      )}
+
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="p-3 rounded-xl bg-[#EAF6FF] border-2 border-[#0B3954]">
           <p className="text-xs font-bold text-[#294E66]">Benar</p>

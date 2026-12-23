@@ -4,17 +4,28 @@ import type { PlayerProgress } from '../types/game';
 
 interface GameStoreState extends PlayerProgress {
   completeLevel: (levelId: string, starsEarned: number, coinsEarned: number, nextLevelId?: string) => void;
+  recordExamResult: (levelId: string, score: number, coinsEarned: number) => void;
   purchaseItem: (itemId: string, price: number) => boolean;
   equipPlane: (itemId: string) => void;
   toggleSound: () => void;
   resetProgress: () => void;
 }
 
-const DEFAULT_UNLOCKED_LEVEL_IDS = ['qh-level-1', 'aa-level-1', 'fq-level-1', 'ski-level-1'];
+const DEFAULT_UNLOCKED_LEVEL_IDS = [
+  'qh-level-1',
+  'aa-level-1',
+  'fq-level-1',
+  'ski-level-1',
+  'tr-level-1',
+  'tr-level-2',
+  'tr-level-3',
+  'tr-level-4',
+];
 
 const INITIAL_PROGRESS: PlayerProgress = {
   coins: 50,
   starsByLevel: {},
+  examBestScores: {},
   unlockedLevelIds: [...DEFAULT_UNLOCKED_LEVEL_IDS],
   purchasedItems: ['plane-buraq-basic'],
   equippedPlaneId: 'plane-buraq-basic',
@@ -42,6 +53,19 @@ export const useGameStore = create<GameStoreState>()(
               [levelId]: nextStars,
             },
             unlockedLevelIds: Array.from(unlocked),
+          };
+        });
+      },
+
+      recordExamResult: (levelId, score, coinsEarned) => {
+        set((state) => {
+          const prevBest = state.examBestScores[levelId] ?? 0;
+          return {
+            coins: state.coins + coinsEarned,
+            examBestScores: {
+              ...state.examBestScores,
+              [levelId]: Math.max(prevBest, score),
+            },
           };
         });
       },
@@ -89,6 +113,10 @@ export const useGameStore = create<GameStoreState>()(
         return {
           ...currentState,
           ...persisted,
+          examBestScores: {
+            ...currentState.examBestScores,
+            ...(persisted?.examBestScores ?? {}),
+          },
           unlockedLevelIds: mergedUnlocked,
         };
       },

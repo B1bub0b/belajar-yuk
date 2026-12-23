@@ -1,9 +1,14 @@
 import { PAI_ISLANDS } from '../data/pai';
 import { SHOP_ITEMS } from '../data/shopItems';
+import type { ExamLevel } from '../types/exam';
 import type { Island, IslandId, Level, ShopItem } from '../types/game';
 
 export function getAllIslands(): Island[] {
   return PAI_ISLANDS;
+}
+
+export function getExamSourceIslands(): Island[] {
+  return PAI_ISLANDS.filter((island) => island.mode !== 'exam');
 }
 
 export function getIslandById(islandId: IslandId): Island | undefined {
@@ -16,6 +21,14 @@ export function getLevelById(levelId: string): Level | undefined {
     if (match) {
       return match;
     }
+  }
+  return undefined;
+}
+
+export function getExamLevelById(levelId: string): ExamLevel | undefined {
+  const level = getLevelById(levelId);
+  if (level && level.examConfig) {
+    return level as ExamLevel;
   }
   return undefined;
 }

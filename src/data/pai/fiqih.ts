@@ -8,6 +8,10 @@ export const FIQIH_ISLAND: Island = {
   landmark: 'Dermaga Thaharah',
   themeColor: '#B45309',
   surfaceTint: '#FEF3C7',
+  unlockRequirement: {
+    requiredIslandId: 'akidah-akhlak',
+    minCompletedLevels: 3,
+  },
   levels: [
     {
       id: 'fq-level-1',
