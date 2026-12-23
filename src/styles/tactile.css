@@ -1,0 +1,31 @@
+.tactile-card {
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink-navy);
+  box-shadow: 0 4px 0 var(--ink-navy);
+}
+
+.tactile-btn {
+  border: 2px solid var(--ink-navy);
+  box-shadow: 0 4px 0 var(--ink-navy);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--ink-navy);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

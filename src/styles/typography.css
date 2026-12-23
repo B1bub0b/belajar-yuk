@@ -1,0 +1,13 @@
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  }
+
+  .font-arabic {
+    font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+    line-height: 1.85;
+  }
+}

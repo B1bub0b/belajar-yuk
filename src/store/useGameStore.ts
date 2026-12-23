@@ -10,10 +10,12 @@ interface GameStoreState extends PlayerProgress {
   resetProgress: () => void;
 }
 
+const DEFAULT_UNLOCKED_LEVEL_IDS = ['qh-level-1', 'aa-level-1'];
+
 const INITIAL_PROGRESS: PlayerProgress = {
   coins: 50,
   starsByLevel: {},
-  unlockedLevelIds: ['qh-level-1'],
+  unlockedLevelIds: [...DEFAULT_UNLOCKED_LEVEL_IDS],
   purchasedItems: ['plane-buraq-basic'],
   equippedPlaneId: 'plane-buraq-basic',
   soundEnabled: true,
@@ -76,6 +78,20 @@ export const useGameStore = create<GameStoreState>()(
     {
       name: 'petualangan-4-pulau-progress-v1',
       storage: createJSONStorage(() => localStorage),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<GameStoreState> | undefined;
+        const mergedUnlocked = Array.from(
+          new Set([
+            ...DEFAULT_UNLOCKED_LEVEL_IDS,
+            ...(persisted?.unlockedLevelIds ?? []),
+          ])
+        );
+        return {
+          ...currentState,
+          ...persisted,
+          unlockedLevelIds: mergedUnlocked,
+        };
+      },
     }
   )
 );

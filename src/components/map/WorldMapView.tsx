@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Coins, Compass, Lock, Plane, Star, Volume2, VolumeX, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Coins, Compass, Lock, Plane, Star, Volume2, VolumeX } from 'lucide-react';
 import { getAllIslands } from '../../services/gameContentService';
 import { useGameStore } from '../../store/useGameStore';
 import type { Island, IslandId } from '../../types/game';
 import { IslandIllustration } from './IslandIllustration';
+import { IslandInfoSheet } from './IslandInfoSheet';
+import { OceanBackdrop } from './OceanBackdrop';
 
 interface WorldMapViewProps {
   onVisitIsland: (islandId: IslandId) => void;
@@ -48,6 +50,8 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
     const max = island.levels.length * 3;
     return { earned, max };
   };
+
+  const selectedStars = selectedIsland ? getIslandStars(selectedIsland) : { earned: 0, max: 0 };
 
   return (
     <motion.div
@@ -123,73 +127,7 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
         className="relative flex-1 w-full overflow-hidden bg-gradient-to-b from-[#BCE7FF] via-[#8ED2F8] to-[#68BEEF]"
         onClick={() => setSelectedIslandId(null)}
       >
-        <svg
-          viewBox="0 0 800 500"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          aria-hidden="true"
-        >
-          <motion.g
-            animate={prefersReducedMotion ? undefined : { x: [0, 18, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            opacity="0.45"
-          >
-            <path d="M-20 120 Q 60 106 140 120 T 300 120 T 460 120 T 620 120 T 820 120" stroke="#EAF6FF" strokeWidth="4" fill="none" strokeLinecap="round" />
-            <path d="M-40 280 Q 40 266 120 280 T 280 280 T 440 280 T 600 280 T 820 280" stroke="#EAF6FF" strokeWidth="4" fill="none" strokeLinecap="round" />
-            <path d="M-10 420 Q 70 406 150 420 T 310 420 T 470 420 T 630 420 T 820 420" stroke="#EAF6FF" strokeWidth="4" fill="none" strokeLinecap="round" />
-          </motion.g>
-
-          <motion.g
-            animate={prefersReducedMotion ? undefined : { x: [0, 32, 0] }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-            opacity="0.82"
-          >
-            <g transform="translate(80, 34)">
-              <circle cx="0" cy="0" r="16" fill="#FFFDF7" />
-              <circle cx="18" cy="-5" r="20" fill="#FFFDF7" />
-              <circle cx="38" cy="0" r="15" fill="#FFFDF7" />
-            </g>
-            <g transform="translate(560, 48)">
-              <circle cx="0" cy="0" r="14" fill="#FFFDF7" />
-              <circle cx="16" cy="-4" r="18" fill="#FFFDF7" />
-              <circle cx="34" cy="0" r="13" fill="#FFFDF7" />
-            </g>
-          </motion.g>
-        </svg>
-
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none md:hidden"
-          aria-hidden="true"
-        >
-          <path
-            d="M 26 16 C 56 18, 78 24, 74 34 C 70 44, 24 44, 27 53 C 30 62, 74 62, 73 71"
-            fill="none"
-            stroke="#FFFDF7"
-            strokeWidth="0.9"
-            strokeDasharray="2 2"
-            strokeLinecap="round"
-            opacity="0.9"
-          />
-        </svg>
-
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none hidden md:block"
-          aria-hidden="true"
-        >
-          <path
-            d="M 20 32 C 30 48, 34 56, 42 58 C 52 60, 54 32, 63 28 C 72 24, 76 48, 83 56"
-            fill="none"
-            stroke="#FFFDF7"
-            strokeWidth="0.7"
-            strokeDasharray="1.8 1.8"
-            strokeLinecap="round"
-            opacity="0.9"
-          />
-        </svg>
+        <OceanBackdrop prefersReducedMotion={prefersReducedMotion} />
 
         <div className="relative w-full h-full max-w-5xl mx-auto">
           {islands.map((island, idx) => {
@@ -273,94 +211,13 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
           })}
         </div>
 
-        <AnimatePresence mode="wait">
-          {selectedIsland ? (
-            <motion.section
-              key={selectedIsland.id}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 24 }}
-              transition={{ duration: 0.2 }}
-              aria-label={`Info ${selectedIsland.name}`}
-              onClick={(event) => event.stopPropagation()}
-              className="fixed bottom-3 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[460px] z-30 tactile-card rounded-2xl p-4 space-y-3"
-            >
-              {(() => {
-                const isUnlocked = selectedIsland.levels.some((lvl) => lvl.isPlayable);
-                const { earned, max } = getIslandStars(selectedIsland);
-                return (
-                  <>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-extrabold uppercase text-[#0F766E]">
-                          {selectedIsland.landmark}
-                        </p>
-                        <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B3954] leading-snug">
-                          {selectedIsland.name}
-                        </h2>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedIslandId(null)}
-                        aria-label="Tutup panel info pulau"
-                        className="tactile-btn min-w-[44px] min-h-[44px] rounded-xl bg-[#FFFDF7] hover:bg-[#EAF6FF] flex items-center justify-center shrink-0"
-                      >
-                        <X className="w-4 h-4 text-[#0B3954]" aria-hidden="true" />
-                      </button>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-[#294E66] leading-relaxed">
-                      {selectedIsland.description}
-                    </p>
-
-                    <div className="flex items-center justify-between gap-3 pt-0.5">
-                      <div className="flex items-center gap-1.5 text-sm font-bold text-[#0B3954]">
-                        {isUnlocked ? (
-                          <>
-                            <Star className="w-4 h-4 text-[#B45309] fill-[#F59E0B]" aria-hidden="true" />
-                            <span>
-                              {earned}/{max} Bintang
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="w-4 h-4 text-[#475569]" aria-hidden="true" />
-                            <span className="text-[#475569]">Terkunci</span>
-                          </>
-                        )}
-                      </div>
-
-                      {isUnlocked ? (
-                        <button
-                          type="button"
-                          onClick={() => onVisitIsland(selectedIsland.id)}
-                          className="tactile-btn min-h-[44px] px-5 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B3954] font-display font-bold text-sm"
-                        >
-                          Kunjungi Pulau
-                        </button>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#E2E8F0] border-2 border-[#64748B] text-xs sm:text-sm font-bold text-[#334155]">
-                          <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Segera Hadir</span>
-                        </span>
-                      )}
-                    </div>
-                  </>
-                );
-              })()}
-            </motion.section>
-          ) : (
-            <motion.div
-              key="map-hint"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              className="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#0B3954] shadow-[0_3px_0_#0B3954] text-xs sm:text-sm font-bold text-[#0B3954] whitespace-nowrap pointer-events-none"
-            >
-              Ketuk pulau di peta untuk melihat misi
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <IslandInfoSheet
+          island={selectedIsland}
+          earnedStars={selectedStars.earned}
+          maxStars={selectedStars.max}
+          onClose={() => setSelectedIslandId(null)}
+          onVisitIsland={onVisitIsland}
+        />
       </main>
     </motion.div>
   );

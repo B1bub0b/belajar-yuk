@@ -1,7 +1,6 @@
-import type { Island } from '../types/game';
+import type { Island } from '../../types/game';
 
-export const ISLANDS: Island[] = [
-  {
+export const QURAN_HADITS_ISLAND: Island = {
     id: 'quran-hadits',
     name: "Pulau Al-Qur'an Hadits",
     shortName: "Al-Qur'an Hadits",
@@ -2837,89 +2836,4 @@ export const ISLANDS: Island[] = [
         ],
       },
     ],
-  },
-  {
-    id: 'akidah-akhlak',
-    name: 'Pulau Akidah Akhlak',
-    shortName: 'Akidah Akhlak',
-    description: 'Kenali Asmaul Husna, iman kepada malaikat dan rasul, serta akhlak terpuji sehari-hari.',
-    landmark: 'Mercusuar Amanah',
-    themeColor: '#0B3954',
-    surfaceTint: '#E9F2F8',
-    levels: [
-      {
-        id: 'aa-level-1',
-        islandId: 'akidah-akhlak',
-        order: 1,
-        title: 'Level 1: Asmaul Husna',
-        subtitle: 'Segera hadir di iterasi berikutnya',
-        isPlayable: false,
-        rewardCoins: 120,
-        monster: {
-          name: 'Bayangan Ragu',
-          title: 'Penjaga Karang Timur',
-          maxHp: 4,
-          accentColor: '#0B3954',
-        },
-        briefingCards: [],
-        questions: [],
-      },
-    ],
-  },
-  {
-    id: 'fiqih',
-    name: 'Pulau Fiqih',
-    shortName: 'Fiqih',
-    description: 'Latih tata cara thaharah, rukun shalat, zakat, dan puasa Ramadhan dengan tepat.',
-    landmark: 'Dermaga Thaharah',
-    themeColor: '#B45309',
-    surfaceTint: '#FEF3C7',
-    levels: [
-      {
-        id: 'fq-level-1',
-        islandId: 'fiqih',
-        order: 1,
-        title: 'Level 1: Thaharah & Wudhu',
-        subtitle: 'Segera hadir di iterasi berikutnya',
-        isPlayable: false,
-        rewardCoins: 120,
-        monster: {
-          name: 'Kabut Lupa',
-          title: 'Penjaga Teluk Bersih',
-          maxHp: 4,
-          accentColor: '#B45309',
-        },
-        briefingCards: [],
-        questions: [],
-      },
-    ],
-  },
-  {
-    id: 'ski',
-    name: 'Pulau SKI',
-    shortName: 'SKI',
-    description: 'Telusuri kisah keteladanan Nabi Muhammad SAW, sahabat, dan dakwah Islam di Nusantara.',
-    landmark: 'Benteng Hijrah',
-    themeColor: '#9A3412',
-    surfaceTint: '#FFEDD5',
-    levels: [
-      {
-        id: 'ski-level-1',
-        islandId: 'ski',
-        order: 1,
-        title: 'Level 1: Hijrah ke Madinah',
-        subtitle: 'Segera hadir di iterasi berikutnya',
-        isPlayable: false,
-        rewardCoins: 120,
-        monster: {
-          name: 'Badai Pasir',
-          title: 'Penjaga Jalur Gurun',
-          maxHp: 4,
-          accentColor: '#9A3412',
-        },
-        briefingCards: [],
-        questions: [],
-      },
-    ],
-  },
-];
+  };
