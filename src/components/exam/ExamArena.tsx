@@ -55,9 +55,10 @@ export function ExamArena({ level, onExitToMap }: ExamArenaProps) {
     return (
       <div className="min-h-dvh flex items-center justify-center bg-[#EAF6FF] p-4">
         <div className="tactile-card rounded-2xl p-6 max-w-md w-full text-center space-y-4">
-          <h1 className="font-display text-xl font-bold text-[#0B3954]">Bank Soal Kosong</h1>
+          <h1 className="font-display text-xl font-bold text-[#0B3954]">Materi sedang disiapkan</h1>
           <p className="text-sm text-[#294E66]">
-            Belum ada soal yang tersedia untuk paket Try Out ini.
+            Bank soal untuk paket Try Out ini sedang disiapkan. Kembali ke peta untuk menjelajahi
+            pulau lain.
           </p>
           <button
             type="button"

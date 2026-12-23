@@ -140,6 +140,27 @@ export function IslandExploreView({
           <IslandIllustration islandId={island.id} className="w-20 h-16 sm:w-24 sm:h-20 shrink-0" />
         </section>
 
+        {nodes.length === 0 ? (
+          <section
+            aria-label="Materi sedang disiapkan"
+            className="tactile-card rounded-3xl p-6 sm:p-8 text-center space-y-3"
+          >
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B3954]">
+              Materi sedang disiapkan
+            </h2>
+            <p className="text-xs sm:text-sm text-[#294E66] max-w-md mx-auto leading-relaxed">
+              Level dan bank soal untuk {island.name} sedang dalam tahap penyusunan. Kembali ke
+              Peta Samudra untuk menjelajahi pulau lainnya.
+            </p>
+            <button
+              type="button"
+              onClick={onBackToOcean}
+              className="tactile-btn min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-[#FFFDF7] font-display font-bold text-sm"
+            >
+              Kembali ke Samudra
+            </button>
+          </section>
+        ) : (
         <section
           aria-label={`Jalur petualangan ${island.name}`}
           className="relative w-full rounded-3xl border-2 border-[#0B3954] bg-[#FFFDF7] shadow-[0_4px_0_#0B3954] overflow-hidden"
@@ -260,6 +281,7 @@ export function IslandExploreView({
             );
           })}
         </section>
+        )}
       </main>
 
       <LevelDetailModal

@@ -96,13 +96,14 @@ export function useBattleController(level: Level) {
 
       let newlyUnlockedIslandName: string | undefined;
       if (victory) {
+        const storeState = useGameStore.getState();
         const newlyUnlocked = findNewlyUnlockedIsland(
           level.id,
-          getAllIslands(),
-          useGameStore.getState().starsByLevel
+          getAllIslands(storeState.activeSubjectId),
+          storeState.starsByLevel
         );
         newlyUnlockedIslandName = newlyUnlocked?.name;
-        const nextLevelId = getNextLevelId(level.id);
+        const nextLevelId = getNextLevelId(level.id, storeState.activeSubjectId);
         completeLevel(level.id, baseResult.starsEarned, baseResult.coinsEarned, nextLevelId);
         playVictorySound(soundEnabled);
       } else {

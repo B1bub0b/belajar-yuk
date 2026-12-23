@@ -205,6 +205,15 @@ export function ExamResultView({
                       </span>
                     </div>
 
+                    {question.passage && (
+                      <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#0B3954] max-h-40 overflow-y-auto space-y-0.5">
+                        <p className="text-[10px] font-extrabold uppercase text-[#0F766E]">Teks Bacaan</p>
+                        <p className="text-xs text-[#1E3A52] leading-relaxed whitespace-pre-line">
+                          {question.passage}
+                        </p>
+                      </div>
+                    )}
+
                     <p className="text-xs sm:text-sm font-bold text-[#0B3954] leading-snug">
                       {question.prompt}
                     </p>

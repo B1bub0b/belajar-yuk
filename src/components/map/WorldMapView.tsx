@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Coins, Compass, Lock, Plane, Star, Volume2, VolumeX } from 'lucide-react';
-import { getAllIslands } from '../../services/gameContentService';
+import { ArrowLeft, Coins, Lock, Plane, Star, Volume2, VolumeX } from 'lucide-react';
+import { getSubjectById } from '../../services/gameContentService';
 import { useGameStore } from '../../store/useGameStore';
 import type { Island, IslandId } from '../../types/game';
 import { getIslandUnlockStatus } from '../../utils/progressionUtils';
@@ -12,18 +12,21 @@ import { OceanBackdrop } from './OceanBackdrop';
 interface WorldMapViewProps {
   onVisitIsland: (islandId: IslandId) => void;
   onOpenShop: () => void;
+  onBackToLobby: () => void;
 }
 
-const ISLAND_POSITIONS: Record<IslandId, string> = {
-  'quran-hadits': 'left-[25%] top-[14%] md:left-[16%] md:top-[38%]',
-  'akidah-akhlak': 'left-[74%] top-[29%] md:left-[38%] md:top-[62%]',
-  fiqih: 'left-[25%] top-[45%] md:left-[62%] md:top-[34%]',
-  ski: 'left-[74%] top-[60%] md:left-[84%] md:top-[58%]',
-  treasure: 'left-[50%] top-[78%] md:left-[44%] md:top-[21%]',
-};
+const MAP_SLOT_POSITIONS = [
+  'left-[25%] top-[14%] md:left-[16%] md:top-[38%]',
+  'left-[74%] top-[29%] md:left-[38%] md:top-[62%]',
+  'left-[25%] top-[45%] md:left-[62%] md:top-[34%]',
+  'left-[74%] top-[60%] md:left-[84%] md:top-[58%]',
+  'left-[50%] top-[78%] md:left-[44%] md:top-[21%]',
+] as const;
 
-export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
-  const islands = getAllIslands();
+export function WorldMapView({ onVisitIsland, onOpenShop, onBackToLobby }: WorldMapViewProps) {
+  const activeSubjectId = useGameStore((s) => s.activeSubjectId);
+  const subject = getSubjectById(activeSubjectId);
+  const islands = subject.islands;
   const coins = useGameStore((s) => s.coins);
   const starsByLevel = useGameStore((s) => s.starsByLevel);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
@@ -34,7 +37,11 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
   const selectedIsland: Island | null =
     islands.find((island) => island.id === selectedIslandId) ?? null;
 
-  const totalStars = Object.values(starsByLevel).reduce((sum, val) => sum + val, 0);
+  const totalStars = islands.reduce(
+    (sum, island) =>
+      sum + island.levels.reduce((lvlSum, lvl) => lvlSum + (starsByLevel[lvl.id] ?? 0), 0),
+    0
+  );
 
   useEffect(() => {
     if (!selectedIslandId) return;
@@ -70,15 +77,21 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
       <header className="relative z-20 bg-[#FFFDF7] border-b-2 border-[#0B3954] shrink-0">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0F766E] border-2 border-[#0B3954] flex items-center justify-center shrink-0">
-              <Compass className="w-5 h-5 text-[#FFFDF7]" aria-hidden="true" />
-            </div>
+            <button
+              type="button"
+              onClick={onBackToLobby}
+              aria-label="Kembali ke Beranda Ganti Mapel"
+              className="tactile-btn min-h-[44px] px-2.5 sm:px-3 rounded-xl bg-[#FFFDF7] hover:bg-[#EAF6FF] flex items-center gap-1.5 text-xs sm:text-sm font-bold shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#0B3954]" aria-hidden="true" />
+              <span className="hidden sm:inline">Ganti Mapel</span>
+            </button>
             <div className="min-w-0">
               <h1 className="font-display font-bold text-sm sm:text-lg leading-tight truncate">
-                Petualangan 4 Pulau
+                {subject.title}
               </h1>
               <p className="text-[11px] sm:text-xs font-semibold text-[#294E66] truncate">
-                Peta Samudra Olimpiade PAI
+                {subject.mapSubtitle}
               </p>
             </div>
           </div>
@@ -144,9 +157,9 @@ export function WorldMapView({ onVisitIsland, onOpenShop }: WorldMapViewProps) {
             return (
               <motion.div
                 key={island.id}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 ${ISLAND_POSITIONS[island.id]} ${
-                  isSelected ? 'z-20' : 'z-10'
-                }`}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+                  MAP_SLOT_POSITIONS[idx % MAP_SLOT_POSITIONS.length]
+                } ${isSelected ? 'z-20' : 'z-10'}`}
                 animate={
                   prefersReducedMotion
                     ? { scale: isSelected ? 1.07 : 1 }

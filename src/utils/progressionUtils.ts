@@ -25,16 +25,6 @@ export function getIslandUnlockStatus(
   allIslands: Island[],
   starsByLevel: Record<string, number>
 ): IslandUnlockStatus {
-  const hasPlayableLevel = island.levels.some((lvl) => lvl.isPlayable);
-  if (!hasPlayableLevel) {
-    return {
-      isUnlocked: false,
-      completedCount: 0,
-      requiredCount: 0,
-      requiredIslandName: '',
-    };
-  }
-
   const requirement = island.unlockRequirement;
   if (!requirement) {
     return {
@@ -57,6 +47,15 @@ export function getIslandUnlockStatus(
     requiredCount,
     requiredIslandName: requiredIsland?.name ?? requirement.requiredIslandId,
   };
+}
+
+export function countCompletedRegularLevelsInSubject(
+  islands: Island[],
+  starsByLevel: Record<string, number>
+): number {
+  return islands
+    .filter((island) => island.mode !== 'exam')
+    .reduce((total, island) => total + countCompletedLevelsInIsland(island, starsByLevel), 0);
 }
 
 export function findNewlyUnlockedIsland(

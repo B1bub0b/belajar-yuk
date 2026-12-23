@@ -1,0 +1,416 @@
+import type { Island } from '../../types/game';
+
+const PASSAGE_MOCHI =
+  'Mochi is my adorable pet cat. She is a small Persian cat with thick white fur and bright blue eyes. She has a tiny pink nose and a very fluffy tail. Every morning, Mochi loves sitting near the sunny window and chasing little butterflies in the garden. She is very playful, friendly, and likes sleeping on my soft pillow at night.';
+
+const PASSAGE_BOROBUDUR =
+  'Borobudur is the largest Buddhist temple in the world. It is located in Magelang, Central Java, Indonesia. Built in the ninth century, the temple has nine stacked platforms topped by a giant central dome. Its grey stone walls are decorated with thousands of detailed relief panels and hundreds of Buddha statues. Every year, many local and foreign tourists visit Borobudur to admire its beauty and watch the sunrise.';
+
+const PASSAGE_MISS_CLARA =
+  'Miss Clara is my favorite English teacher at school. She is tall, slim, and always wears round glasses. She has long straight black hair and a warm smile. In class, Miss Clara is patient and creative. She often uses fun games and songs so we can understand English easily. All students love her because she never gets angry when we make mistakes.';
+
+const PASSAGE_ZOO =
+  'Last Sunday, my family and I went to Batu Secret Zoo. We left home at 7:00 AM by car and arrived two hours later. First, we saw colorful birds and fed the hungry giraffes with fresh carrots. Then, we watched an exciting animal show and took lots of pictures near the tiger enclosure. Finally, we bought some cute keychains before going home at 4:00 PM. It was an unforgettable holiday!';
+
+const PASSAGE_BREAKFAST =
+  'Yesterday morning, I tried to cook breakfast for the first time. My mother was still tired, so I wanted to surprise her. First, I cracked two eggs into a bowl and added a pinch of salt. Next, I heated a little butter in a frying pan and poured the eggs in. Although the omelette broke slightly when I flipped it, it smelled delicious. My mother smiled proudly and said it was the best breakfast ever.';
+
+const PASSAGE_QUIZ =
+  'Two weeks ago, our school held an annual English Quiz Competition. I joined the contest with my teammates, Dika and Sari. In the first round, we felt nervous because the questions were tricky. However, we worked together calmly and answered almost every question correctly in the final round. In the end, our team won first place and received a shiny golden trophy. We were overjoyed!';
+
+export const ENGLISH_READING_ISLAND: Island = {
+  id: 'eng-reading',
+  name: 'Story Bay',
+  shortName: 'Reading',
+  description: 'Latih pemahaman teks bacaan pendek, ide pokok, dan pesan cerita dalam Bahasa Inggris.',
+  landmark: 'Story Bay',
+  themeColor: '#0B3954',
+  surfaceTint: '#E9F2F8',
+  unlockRequirement: {
+    requiredIslandId: 'eng-grammar',
+    minCompletedLevels: 3,
+  },
+  levels: [
+    {
+      id: 'eng-read-1',
+      islandId: 'eng-reading',
+      order: 1,
+      title: 'Level 1: Descriptive Text',
+      subtitle: 'Identification, Description & Scanning Teks',
+      isPlayable: true,
+      rewardCoins: 150,
+      monster: {
+        name: 'Keeper of Portraits',
+        title: 'Guardian of Vivid Details',
+        maxHp: 8,
+        accentColor: '#0B3954',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-desc-1',
+          title: 'Pengertian & Tujuan (Social Function)',
+          summary: [
+            '• Descriptive Text adalah teks yang menggambarkan satu orang, hewan, tempat, atau benda secara KHUSUS dan rinci.',
+            '• Tujuan utama (Social Function): "To describe a specific person, animal, place, or thing" (menggambarkan ciri fisik, sifat, dan keunikan objek tertentu).',
+          ].join('\n'),
+          keyTip: 'Tujuan Descriptive Text = To describe a specific person, animal, place, or thing.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-desc-2',
+          title: 'Struktur Teks (Generic Structure)',
+          summary: [
+            'Descriptive Text hanya punya 2 bagian utama:',
+            '1. IDENTIFICATION (Paragraf 1): Mengenalkan siapa atau apa objek yang akan diceritakan (nama, lokasi, atau hubungan dengan penulis).',
+            '2. DESCRIPTION (Paragraf berikutnya): Menjelaskan ciri-ciri detailnya, seperti bentuk fisik, warna, sifat, kebiasaan, atau bagian-bagiannya.',
+          ].join('\n'),
+          keyTip: 'Ingat 2 struktur Descriptive Text: Identification (pembuka) -> Description (rincian ciri).',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-desc-3',
+          title: 'Ciri Bahasa & Trik Menjawab Soal Reading',
+          summary: [
+            '• Ciri bahasa (Language Features): Memakai Simple Present Tense (is, are, has, lives, likes) dan banyak Kata Sifat / Adjectives (tall, fluffy, ancient, friendly, spacious).',
+            '• Trik cepat Olimpiade: Baca pertanyaannya dulu baru cari kata kuncinya di dalam kotak teks (scanning). Perhatikan kata ganti seperti "it", "she", atau "its" mengacu ke siapa!',
+          ].join('\n'),
+          keyTip: 'Descriptive Text dominan memakai Simple Present Tense dan banyak Adjectives.',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-desc-1',
+          passage: PASSAGE_MOCHI,
+          prompt: "What color are Mochi's fur and eyes?",
+          options: [
+            'Black fur and green eyes',
+            'White fur and blue eyes',
+            'Brown fur and blue eyes',
+            'White fur and brown eyes',
+          ],
+          correctIndex: 1,
+          explanation: 'Pada kalimat kedua disebutkan "thick white fur and bright blue eyes" (bulu putih tebal dan mata biru cerah).',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc-2',
+          passage: PASSAGE_MOCHI,
+          prompt: 'What does Mochi love doing every morning?',
+          options: [
+            'Sleeping on the soft pillow',
+            'Drinking milk in the kitchen',
+            'Sitting near the sunny window and chasing butterflies',
+            "Playing with the neighbor's dog",
+          ],
+          correctIndex: 2,
+          explanation: 'Kalimat keempat menjelaskan aktivitas pagi Mochi: "Every morning, Mochi loves sitting near the sunny window and chasing little butterflies in the garden."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc-3',
+          passage: PASSAGE_MOCHI,
+          prompt: 'Based on the text, the word "adorable" in the first sentence is closest in meaning to...',
+          options: ['Scary', 'Cute and lovable', 'Lazy', 'Noisy'],
+          correctIndex: 1,
+          explanation: '"Adorable" artinya menggemaskan/sangat disayangi, yang paling dekat maknanya dengan "cute and lovable".',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-desc-4',
+          passage: PASSAGE_BOROBUDUR,
+          prompt: 'Where is Borobudur Temple located?',
+          options: [
+            'In Bali, Indonesia',
+            'In Magelang, Central Java',
+            'In Surabaya, East Java',
+            'In Bandung, West Java',
+          ],
+          correctIndex: 1,
+          explanation: 'Kalimat kedua secara jelas menyebutkan "It is located in Magelang, Central Java, Indonesia."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc-5',
+          passage: PASSAGE_BOROBUDUR,
+          prompt: 'What decorates the grey stone walls of Borobudur Temple?',
+          options: [
+            'Colorful glass windows',
+            'Thousands of detailed relief panels and hundreds of Buddha statues',
+            'Wooden doors and golden roofs',
+            'Tall green trees and fountains',
+          ],
+          correctIndex: 1,
+          explanation: 'Pada kalimat keempat tertulis "Its grey stone walls are decorated with thousands of detailed relief panels and hundreds of Buddha statues."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc-6',
+          passage: PASSAGE_BOROBUDUR,
+          prompt: '"Its grey stone walls are decorated..." The word "Its" in that sentence refers to...',
+          options: ['Magelang', 'The tourists', 'Borobudur Temple', 'The sunrise'],
+          correctIndex: 2,
+          explanation: 'Kata ganti kepemilikan "Its" (miliknya) pada kalimat tersebut mengacu kepada objek utama yang dibahas, yaitu Borobudur Temple.',
+          topicTag: 'Pronoun Reference',
+        },
+        {
+          id: 'q-eng-desc-7',
+          passage: PASSAGE_MISS_CLARA,
+          prompt: 'How does Miss Clara look physically according to the text?',
+          options: [
+            'Short with curly brown hair',
+            'Tall, slim, with round glasses and long straight black hair',
+            'Tall with short blonde hair',
+            'Slim without glasses and always serious',
+          ],
+          correctIndex: 1,
+          explanation: 'Kalimat kedua dan ketiga menggambarkan ciri fisik Miss Clara: "tall, slim, and always wears round glasses" serta "long straight black hair".',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-desc-8',
+          passage: PASSAGE_MISS_CLARA,
+          prompt: 'Why do all the students love Miss Clara?',
+          options: [
+            'Because she gives them candies every day',
+            'Because she never gives any homework',
+            'Because she is patient, creative, and never gets angry when students make mistakes',
+            'Because she lets them play outside all day',
+          ],
+          correctIndex: 2,
+          explanation: 'Dua kalimat terakhir menjelaskan bahwa Miss Clara sabar, kreatif memakai game dan lagu, dan tidak pernah marah saat murid berbuat salah.',
+          topicTag: 'Cause & Reason',
+        },
+        {
+          id: 'q-eng-desc-9',
+          passage: PASSAGE_MISS_CLARA,
+          prompt: 'What is the main purpose of the text above?',
+          options: [
+            "To tell a funny story about Miss Clara's holiday",
+            "To describe Miss Clara, the writer's favorite English teacher",
+            'To explain how to become an English teacher',
+            'To invite students to join a singing club',
+          ],
+          correctIndex: 1,
+          explanation: 'Teks tersebut adalah Descriptive Text yang bertujuan mendeskripsikan seseorang secara khusus ("To describe Miss Clara...").',
+          topicTag: 'Social Function',
+        },
+        {
+          id: 'q-eng-desc-10',
+          prompt: 'What are the two parts of the generic structure of a Descriptive Text?',
+          options: [
+            'Orientation and Re-orientation',
+            'Goal and Steps',
+            'Identification and Description',
+            'Complication and Resolution',
+          ],
+          correctIndex: 2,
+          explanation: 'Struktur baku Descriptive Text ada 2: Identification (pengenalan objek) dan Description (penjelasan ciri-ciri rinci).',
+          topicTag: 'Generic Structure',
+        },
+        {
+          id: 'q-eng-desc-11',
+          prompt: 'Which tense is MOSTLY used in a Descriptive Text to state facts and characteristics?',
+          options: ['Simple Past Tense', 'Simple Present Tense', 'Simple Future Tense', 'Past Continuous Tense'],
+          correctIndex: 1,
+          explanation: 'Descriptive Text dominan menggunakan Simple Present Tense karena menggambarkan fakta dan ciri khas yang melekat pada suatu objek.',
+          topicTag: 'Language Feature',
+        },
+        {
+          id: 'q-eng-desc-12',
+          prompt: 'In a Descriptive Text, the first paragraph that introduces the specific person, place, or thing to be described is called...',
+          options: ['Identification', 'Description', 'Conclusion', 'Events'],
+          correctIndex: 0,
+          explanation: 'Identification adalah bagian pembuka yang memperkenalkan objek spesifik apa yang sedang dideskripsikan.',
+          topicTag: 'Generic Structure',
+        },
+      ],
+    },
+    {
+      id: 'eng-read-2',
+      islandId: 'eng-reading',
+      order: 2,
+      title: 'Level 2 (Boss): Recount Text',
+      subtitle: 'Boss Pulau 2: Retelling Past Experiences',
+      isPlayable: true,
+      rewardCoins: 220,
+      monster: {
+        name: 'Chronicle Dragon',
+        title: 'Boss Story Bay',
+        maxHp: 8,
+        accentColor: '#991B1B',
+      },
+      briefingCards: [
+        {
+          id: 'brief-eng-rec-1',
+          title: 'Pengertian & Tujuan (Social Function)',
+          summary: [
+            '• Recount Text adalah teks yang menceritakan kembali pengalaman atau kejadian di MASA LAMPAU secara berurutan (kronologis).',
+            '• Tujuan utama (Social Function): "To retell past events or personal experiences in chronological order."',
+          ].join('\n'),
+          keyTip: 'Tujuan Recount Text = To retell past events / personal experiences secara kronologis.',
+          energyGain: 34,
+        },
+        {
+          id: 'brief-eng-rec-2',
+          title: '3 Struktur Teks (Generic Structure)',
+          summary: [
+            '1. ORIENTATION (Pembuka): Mengenalkan siapa (Who), kapan (When), dan di mana (Where) peristiwa terjadi.',
+            '2. EVENTS (Rangkaian Kejadian): Menceritakan urutan peristiwa dari awal hingga akhir (First..., Then..., Next..., After that...).',
+            '3. RE-ORIENTATION (Penutup): Kesimpulan atau kesan perasaan penulis (Contoh: "It was an unforgettable holiday!").',
+          ].join('\n'),
+          keyTip: 'Ingat urutan 3 struktur Recount Text: Orientation -> Events -> Re-orientation.',
+          energyGain: 33,
+        },
+        {
+          id: 'brief-eng-rec-3',
+          title: 'Ciri Bahasa (Language Features)',
+          summary: [
+            '• Dominan memakai SIMPLE PAST TENSE / Verb 2 (went, saw, cooked, arrived, won, felt).',
+            '• Memakai kata penghubung urutan waktu (Time Connectives): First, Then, Next, After that, Finally, In the end.',
+            '• Memakai kata ganti orang pertama (I, We) untuk pengalaman pribadi.',
+          ].join('\n'),
+          keyTip: 'Recount Text dominan memakai Simple Past Tense (Verb 2) dan Time Connectives (First, Then, Finally).',
+          energyGain: 33,
+        },
+      ],
+      questions: [
+        {
+          id: 'q-eng-rec-1',
+          passage: PASSAGE_ZOO,
+          prompt: 'What time did the writer and family arrive at Batu Secret Zoo?',
+          options: ['At 7:00 AM', 'At 8:00 AM', 'At 9:00 AM', 'At 4:00 PM'],
+          correctIndex: 2,
+          explanation: 'Mereka berangkat pukul 7:00 AM dan tiba dua jam kemudian ("arrived two hours later"), jadi 7:00 + 2 jam = 9:00 AM.',
+          topicTag: 'Inference',
+        },
+        {
+          id: 'q-eng-rec-2',
+          passage: PASSAGE_ZOO,
+          prompt: 'What did the writer feed to the giraffes?',
+          options: ['Sweet bananas', 'Fresh carrots', 'Green apples', 'Fresh fish'],
+          correctIndex: 1,
+          explanation: 'Kalimat ketiga menyebutkan "fed the hungry giraffes with fresh carrots" (memberi makan jerapah dengan wortel segar).',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-rec-3',
+          passage: PASSAGE_ZOO,
+          prompt: 'What did they do right BEFORE going home at 4:00 PM?',
+          options: [
+            'They saw colorful birds',
+            'They watched an animal show',
+            'They bought some cute keychains',
+            'They had breakfast in the car',
+          ],
+          correctIndex: 2,
+          explanation: 'Kalimat kelima menyatakan "Finally, we bought some cute keychains before going home at 4:00 PM."',
+          topicTag: 'Sequence of Events',
+        },
+        {
+          id: 'q-eng-rec-4',
+          passage: PASSAGE_ZOO,
+          prompt: 'The last sentence, "It was an unforgettable holiday!", belongs to which part of a Recount Text?',
+          options: ['Orientation', 'Events', 'Re-orientation', 'Identification'],
+          correctIndex: 2,
+          explanation: 'Kalimat penutup yang berisi kesan dan perasaan penulis terhadap pengalamannya disebut Re-orientation.',
+          topicTag: 'Generic Structure',
+        },
+        {
+          id: 'q-eng-rec-5',
+          passage: PASSAGE_BREAKFAST,
+          prompt: 'Why did the writer try to cook breakfast yesterday morning?',
+          options: [
+            'Because the writer wanted to enter a cooking contest',
+            'Because the mother was still tired and the writer wanted to surprise her',
+            'Because there was no bread at home',
+            "Because the writer's father asked for eggs",
+          ],
+          correctIndex: 1,
+          explanation: 'Kalimat kedua menjelaskan alasannya: "My mother was still tired, so I wanted to surprise her."',
+          topicTag: 'Cause & Reason',
+        },
+        {
+          id: 'q-eng-rec-6',
+          passage: PASSAGE_BREAKFAST,
+          prompt: 'What happened when the writer flipped the omelette?',
+          options: [
+            'It burned completely',
+            'It fell onto the floor',
+            'It broke slightly, but still smelled delicious',
+            'It turned very salty',
+          ],
+          correctIndex: 2,
+          explanation: 'Pada kalimat kelima tertulis "Although the omelette broke slightly when I flipped it, it smelled delicious."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-rec-7',
+          passage: PASSAGE_BREAKFAST,
+          prompt: "How did the writer's mother react to the breakfast?",
+          options: [
+            'She was disappointed because the omelette broke',
+            'She smiled proudly and praised it as the best breakfast ever',
+            'She asked the writer to cook noodles instead',
+            'She was still sleeping and did not eat it',
+          ],
+          correctIndex: 1,
+          explanation: 'Kalimat terakhir menyebutkan "My mother smiled proudly and said it was the best breakfast ever."',
+          topicTag: 'Specific Detail',
+        },
+        {
+          id: 'q-eng-rec-8',
+          passage: PASSAGE_QUIZ,
+          prompt: "How many students were in the writer's quiz team altogether?",
+          options: ['Two students', 'Three students', 'Four students', 'Five students'],
+          correctIndex: 1,
+          explanation: 'Penulis ("I") bergabung bersama dua rekan setimnya ("Dika and Sari"), jadi total anggota tim ada 3 siswa (1 + 2 = 3).',
+          topicTag: 'Inference',
+        },
+        {
+          id: 'q-eng-rec-9',
+          passage: PASSAGE_QUIZ,
+          prompt: 'The word "overjoyed" in the last sentence has a similar meaning to...',
+          options: ['Very sad', 'Very tired', 'Extremely happy', 'Very angry'],
+          correctIndex: 2,
+          explanation: '"Overjoyed" artinya sangat gembira/bahagia luar biasa ("extremely happy") karena berhasil memenangkan juara pertama.',
+          topicTag: 'Vocabulary in Context',
+        },
+        {
+          id: 'q-eng-rec-10',
+          prompt: 'What is the main social function (purpose) of a Recount Text?',
+          options: [
+            'To retell past events or personal experiences in chronological order',
+            'To describe the physical appearance of a famous building',
+            'To tell readers how to make a cup of tea step by step',
+            'To persuade readers to buy a new product',
+          ],
+          correctIndex: 0,
+          explanation: 'Recount Text bertujuan menceritakan kembali kejadian atau pengalaman masa lampau secara berurutan.',
+          topicTag: 'Social Function',
+        },
+        {
+          id: 'q-eng-rec-11',
+          prompt: 'What is the correct generic structure of a Recount Text from start to finish?',
+          options: [
+            'Identification - Description',
+            'Orientation - Events - Re-orientation',
+            'Goal - Materials - Steps',
+            'Orientation - Complication - Resolution',
+          ],
+          correctIndex: 1,
+          explanation: 'Struktur Recount Text terdiri dari Orientation (pengenalan waktu/tempat/tokoh), Events (rangkaian peristiwa), dan Re-orientation (penutup/kesan).',
+          topicTag: 'Generic Structure',
+        },
+        {
+          id: 'q-eng-rec-12',
+          prompt: 'Which tense is predominantly used in a Recount Text?',
+          options: ['Simple Present Tense', 'Present Continuous Tense', 'Simple Past Tense', 'Simple Future Tense'],
+          correctIndex: 2,
+          explanation: 'Karena menceritakan peristiwa yang telah terjadi di masa lalu, Recount Text didominasi oleh Simple Past Tense (Verb 2).',
+          topicTag: 'Language Feature',
+        },
+      ],
+    },
+  ],
+};

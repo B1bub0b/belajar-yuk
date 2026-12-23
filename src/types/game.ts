@@ -1,6 +1,7 @@
 import type { ExamLevelConfig } from './exam';
+import type { SubjectId } from './subject';
 
-export type IslandId = 'quran-hadits' | 'akidah-akhlak' | 'fiqih' | 'ski' | 'treasure';
+export type IslandId = string;
 
 export interface BriefingCard {
   id: string;
@@ -14,6 +15,7 @@ export interface BriefingCard {
 
 export interface Question {
   id: string;
+  passage?: string;
   prompt: string;
   arabicText?: string;
   options: [string, string, string, string];
@@ -74,6 +76,7 @@ export interface ShopItem {
 
 export interface PlayerProgress {
   coins: number;
+  activeSubjectId: SubjectId;
   starsByLevel: Record<string, number>;
   examBestScores: Record<string, number>;
   unlockedLevelIds: string[];
@@ -83,6 +86,7 @@ export interface PlayerProgress {
 }
 
 export type ActiveView =
+  | { screen: 'lobby' }
   | { screen: 'map' }
   | { screen: 'briefing'; levelId: string }
   | { screen: 'battle'; levelId: string }

@@ -1,0 +1,22 @@
+import type { Island } from '../../types/game';
+import { ENGLISH_EXPRESSIONS_ISLAND } from './expressions';
+import { ENGLISH_GRAMMAR_ISLAND } from './grammar';
+import { ENGLISH_READING_ISLAND } from './reading';
+import { ENGLISH_TREASURE_ISLAND } from './treasureIsland';
+import { ENGLISH_VOCABULARY_ISLAND } from './vocabulary';
+
+export const ENGLISH_ISLANDS: Island[] = [
+  ENGLISH_GRAMMAR_ISLAND,
+  ENGLISH_READING_ISLAND,
+  ENGLISH_VOCABULARY_ISLAND,
+  ENGLISH_EXPRESSIONS_ISLAND,
+  ENGLISH_TREASURE_ISLAND,
+];
+
+export {
+  ENGLISH_GRAMMAR_ISLAND,
+  ENGLISH_READING_ISLAND,
+  ENGLISH_VOCABULARY_ISLAND,
+  ENGLISH_EXPRESSIONS_ISLAND,
+  ENGLISH_TREASURE_ISLAND,
+};

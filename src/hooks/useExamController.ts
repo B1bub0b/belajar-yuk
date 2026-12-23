@@ -6,13 +6,14 @@ import type { ExamLevel, ExamQuestion, ExamResult } from '../types/exam';
 import { calculateExamResult, generateExamQuestions } from '../utils/examUtils';
 
 export function useExamController(level: ExamLevel) {
+  const activeSubjectId = useGameStore((s) => s.activeSubjectId);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const examBestScores = useGameStore((s) => s.examBestScores);
   const recordExamResult = useGameStore((s) => s.recordExamResult);
 
   const buildQuestions = useCallback(
-    () => generateExamQuestions(getExamSourceIslands(), level.examConfig.weights),
-    [level.examConfig.weights]
+    () => generateExamQuestions(getExamSourceIslands(activeSubjectId), level.examConfig.weights),
+    [activeSubjectId, level.examConfig.weights]
   );
 
   const [questions, setQuestions] = useState<ExamQuestion[]>(() => buildQuestions());
@@ -58,7 +59,7 @@ export function useExamController(level: ExamLevel) {
   }, [examBestScores, level.examConfig.durationSeconds, level.examConfig.weights, level.id, level.rewardCoins, recordExamResult, soundEnabled]);
 
   useEffect(() => {
-    if (result) return;
+    if (result || questions.length === 0) return;
 
     const timer = window.setInterval(() => {
       setRemainingSeconds((prev) => {
@@ -73,7 +74,7 @@ export function useExamController(level: ExamLevel) {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [result, submitExam]);
+  }, [questions.length, result, submitExam]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

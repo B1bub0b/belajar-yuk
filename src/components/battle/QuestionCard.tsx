@@ -49,6 +49,14 @@ export function QuestionCard({ question, slowMoRemaining, onAnswer }: QuestionCa
       </div>
 
       <div className="space-y-2">
+        {question.passage && (
+          <div className="p-3 rounded-xl bg-[#F8FAFC] border-2 border-[#0B3954] max-h-44 sm:max-h-52 overflow-y-auto space-y-1">
+            <p className="text-[11px] font-extrabold uppercase text-[#0F766E]">Teks Bacaan</p>
+            <p className="text-xs sm:text-sm text-[#1E3A52] leading-relaxed whitespace-pre-line">
+              {question.passage}
+            </p>
+          </div>
+        )}
         <p className="font-bold text-sm sm:text-base text-[#0B3954] leading-snug">{question.prompt}</p>
         {question.arabicText && (
           <p

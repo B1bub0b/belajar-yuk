@@ -62,6 +62,14 @@ export function ExamQuestionCard({
       </div>
 
       <div className="space-y-3">
+        {question.passage && (
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border-2 border-[#0B3954] max-h-48 sm:max-h-56 overflow-y-auto space-y-1">
+            <p className="text-[11px] font-extrabold uppercase text-[#0F766E]">Teks Bacaan</p>
+            <p className="text-xs sm:text-sm text-[#1E3A52] leading-relaxed whitespace-pre-line">
+              {question.passage}
+            </p>
+          </div>
+        )}
         <p className="font-bold text-sm sm:text-base text-[#0B3954] leading-relaxed">
           {question.prompt}
         </p>

@@ -6,7 +6,7 @@ interface IslandIllustrationProps {
 }
 
 export function IslandIllustration({ islandId, className = 'w-28 h-24' }: IslandIllustrationProps) {
-  if (islandId === 'quran-hadits') {
+  if (islandId === 'quran-hadits' || islandId === 'eng-grammar') {
     return (
       <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
         <ellipse cx="70" cy="88" rx="58" ry="15" fill="#7DD3FC" opacity="0.7" />
@@ -39,7 +39,7 @@ export function IslandIllustration({ islandId, className = 'w-28 h-24' }: Island
     );
   }
 
-  if (islandId === 'akidah-akhlak') {
+  if (islandId === 'akidah-akhlak' || islandId === 'eng-reading') {
     return (
       <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
         <ellipse cx="70" cy="88" rx="58" ry="15" fill="#7DD3FC" opacity="0.7" />
@@ -62,7 +62,7 @@ export function IslandIllustration({ islandId, className = 'w-28 h-24' }: Island
     );
   }
 
-  if (islandId === 'fiqih') {
+  if (islandId === 'fiqih' || islandId === 'eng-vocabulary') {
     return (
       <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
         <ellipse cx="70" cy="88" rx="58" ry="15" fill="#7DD3FC" opacity="0.7" />
@@ -84,7 +84,7 @@ export function IslandIllustration({ islandId, className = 'w-28 h-24' }: Island
     );
   }
 
-  if (islandId === 'treasure') {
+  if (islandId === 'treasure' || islandId === 'eng-treasure') {
     return (
       <svg viewBox="0 0 140 112" fill="none" className={className} aria-hidden="true">
         <ellipse cx="70" cy="88" rx="60" ry="15" fill="#7DD3FC" opacity="0.72" />

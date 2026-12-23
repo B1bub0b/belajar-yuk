@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { PlayerProgress } from '../types/game';
+import type { SubjectId } from '../types/subject';
 
 interface GameStoreState extends PlayerProgress {
+  setActiveSubject: (subjectId: SubjectId) => void;
   completeLevel: (levelId: string, starsEarned: number, coinsEarned: number, nextLevelId?: string) => void;
   recordExamResult: (levelId: string, score: number, coinsEarned: number) => void;
   purchaseItem: (itemId: string, price: number) => boolean;
@@ -20,10 +22,19 @@ const DEFAULT_UNLOCKED_LEVEL_IDS = [
   'tr-level-2',
   'tr-level-3',
   'tr-level-4',
+  'eng-gram-1',
+  'eng-read-1',
+  'eng-vocab-1',
+  'eng-expr-1',
+  'eng-treasure-1',
+  'eng-treasure-2',
+  'eng-treasure-3',
+  'eng-treasure-4',
 ];
 
 const INITIAL_PROGRESS: PlayerProgress = {
   coins: 50,
+  activeSubjectId: 'pai',
   starsByLevel: {},
   examBestScores: {},
   unlockedLevelIds: [...DEFAULT_UNLOCKED_LEVEL_IDS],
@@ -36,6 +47,10 @@ export const useGameStore = create<GameStoreState>()(
   persist(
     (set, get) => ({
       ...INITIAL_PROGRESS,
+
+      setActiveSubject: (subjectId) => {
+        set({ activeSubjectId: subjectId });
+      },
 
       completeLevel: (levelId, starsEarned, coinsEarned, nextLevelId) => {
         set((state) => {
@@ -113,6 +128,7 @@ export const useGameStore = create<GameStoreState>()(
         return {
           ...currentState,
           ...persisted,
+          activeSubjectId: persisted?.activeSubjectId ?? currentState.activeSubjectId,
           examBestScores: {
             ...currentState.examBestScores,
             ...(persisted?.examBestScores ?? {}),
